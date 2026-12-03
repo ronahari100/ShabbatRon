@@ -115,7 +115,7 @@ window.MenuSim = (() => {
   }
 
   const MODELS = {
-    fenix8:{build:fenix8, note:'לפי סרטון הדרכה על fēnix 8 (תפריטים באנגלית) והמדריך של Garmin בעברית. המסכים שבתוך מצב הפעילות משוחזרים לפי מצב השינה. לא נבדק על שעון בעברית.', noteEn:'Based on a fēnix 8 walkthrough video and the Garmin manual. Some inner screens are filled in by analogy.', at:0, cls:'m-f8'},
+    fenix8:{build:fenix8, note:'לפי התפריטים של fēnix 8.', noteEn:'Based on the fēnix 8 menus.', at:0, cls:'m-f8'},
     fr965:{screens:FR965, note:'לפי תפריטים בעברית של Forerunner 965.', noteEn:'Based on the Hebrew menus of a Forerunner 965.', at:0},
     instinct:{screens:INSTINCT, note:'לפי תפריטים בעברית של Instinct AMOLED Tactical.', noteEn:'Based on the Hebrew menus of an Instinct AMOLED Tactical.', at:0, cls:'m-inst'}
   };

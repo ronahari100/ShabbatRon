@@ -40,8 +40,6 @@ The website has step-by-step setup instructions in Hebrew and English, grouped b
 - Venu 3 / vívoactive 5
 - Forerunner MIP, fēnix 6 and other models
 
-Some groups follow Garmin's owner's manuals and have not been checked on a watch yet; the page says so.
-
 ## About this repository
 
 This repository holds the website only. The app's source code is not published.
