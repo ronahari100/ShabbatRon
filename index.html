@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שבת רון: מצב שבת לשעוני גרמין</title>
+<meta name="description" content="ShabbatRon + לשעוני Garmin: תצוגה תמידית, נעילת כפתורים ומגע, פרשת השבוע וזמני שבת. כולל מדריך הכנה לפי סדרת השעון.">
+<link rel="icon" href="images/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;700&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@700&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">דילוג לתוכן</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="images/icon.jpg" alt=""><bdi dir="ltr">ShabbatRon +</bdi></a>
+    <button type="button" class="lang-btn" lang="en">English</button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-en="Menu">תפריט</button>
+    <nav id="menu" aria-label="ניווט ראשי" data-en-label="Main navigation">
+      <a href="#features" data-en="What&#x27;s inside">מה יש באפליקציה</a>
+      <a href="#faces" data-en="Watch faces">תצוגות השעון</a>
+      <a href="#guide" data-en="Watch setup">הכנה לפי שעון</a>
+      <a href="#use" data-en="Start &amp; exit">הפעלה ויציאה</a>
+      <a href="#faq" data-en="FAQ">שאלות נפוצות</a>
+      <a href="#download" data-en="Download">הורדה</a>
+    </nav>
+  </div>
+</header>
+
+<span id="top"></span>
+<main id="main" tabindex="-1">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1 data-en="Your Garmin stays on your wrist on Shabbat too">שעון הגרמין נשאר על היד גם בשבת</h1>
+      <p data-en="ShabbatRon + shows the time all through Shabbat, locks the buttons and touchscreen, and adds the weekly parasha with Shabbat start and end times.">שבת רון (<bdi dir="ltr">ShabbatRon +</bdi>) מציגה את השעה לאורך כל השבת, נועלת את הכפתורים והמגע ומוסיפה את פרשת השבוע וזמני הכניסה והיציאה.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e" target="_blank" rel="noopener" data-en="Get it on Connect IQ">להורדה מ־Connect IQ</a>
+        <a class="btn btn-ghost" href="#guide" data-en="Set up my watch">הכנת השעון שלי</a>
+      </div>
+      <small data-en="14-day free trial with every feature.">14 ימי ניסיון חינם, עם כל האפשרויות.</small>
+    </div>
+    <div class="device">
+      <div class="watch"><img class="screen" id="hero-face" aria-label="דוגמה למסך מצב שבת מהאפליקציה" data-en-label="An example of the app&#x27;s Shabbat mode screen" src="images/faces/amoled-stack-2.webp" alt="דוגמה למסך מצב שבת מהאפליקציה" width="454" height="454"></div>
+      <a class="more" href="#faces" data-en="See all watch faces">לכל תצוגות השעון</a>
+    </div>
+  </div>
+</div>
+
+<section class="faces-section" id="faces">
+  <div class="wrap">
+    <h2 data-en="All watch faces">כל תצוגות השעון</h2>
+    <p class="lead" data-en="Pick a watch type, screen, face and color. Time, battery, parasha and Shabbat times are examples (Parashat Vayeshev). The app has more options in its settings.">בוחרים סוג שעון, מסך, תצוגה וצבע. השעה, הסוללה, הפרשה והזמנים הם לדוגמה (פרשת וישב). באפליקציה יש אפשרויות נוספות בהגדרות.</p>
+    <div class="studio">
+      <figure class="preview">
+        <div class="watch"><img class="screen" id="big-face" aria-label="תצוגה מקדימה של מסך השעון" data-en-label="Preview of the watch screen" src="images/faces/amoled-line-3.webp" alt="תצוגה מקדימה של מסך השעון" width="454" height="454"></div>
+        <figcaption id="face-caption"></figcaption>
+      </figure>
+      <div>
+        <div class="thumbs" id="thumbs" role="group" aria-label="תצוגת שעון" data-en-label="Watch face"></div>
+        <div class="controls">
+          <div class="swatches" id="swatches" role="group" aria-label="צבע הדקות" data-en-label="Minutes color"></div>
+          <label><span data-en="Watch type">סוג שעון</span><select id="o-screen"><option value="amoled">AMOLED</option><option value="mip">MIP / Solar</option><option value="instinct">Instinct (MIP)</option></select></label>
+          <label><span data-en="Screen">מסך</span><select id="o-state"><option value="locked" data-en="Locked Shabbat mode">מצב שבת נעול</option><option value="start" data-en="Opening screen">מסך הפתיחה</option><option value="heart" data-en="Heart-rate warning">אזהרת דופק פעיל</option></select></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-en="What&#x27;s inside">מה יש באפליקציה</h2>
+    <p class="lead" data-en="Turn it on before Shabbat, and the watch is just a watch.">מפעילים לפני שבת, והשעון משמש כשעון בלבד.</p>
+    <ul class="features">
+      <li class="card shot cream"><h3 data-en="Full lock">נעילה מלאה</h3><p data-en="Buttons and touch are disabled, so an accidental press does nothing. You exit only with a long press on START.">הכפתורים והמגע מנוטרלים, כך שלחיצה בטעות לא עושה כלום. יוצאים רק בלחיצה ארוכה על START.</p>
+        <div class="watch"><img class="screen" data-shot="lock" aria-label="מסך שבת נעול" data-en-label="Locked Shabbat screen" src="images/faces/shot-lock.webp" alt="מסך שבת נעול" width="454" height="454"></div></li>
+      <li class="card shot lilac"><h3 data-en="Always-on display">תצוגה תמידית</h3><p data-en="Digital and analog faces to choose from, with a custom minutes color on some of them.">שעונים דיגיטליים ואנלוגיים לבחירה, כולל צבע דקות בהתאמה אישית בחלק מהתצוגות.</p>
+        <div class="watch"><img class="screen" data-shot="analog" aria-label="תצוגת שעון אנלוגית" data-en-label="Analog watch face" src="images/faces/shot-analog.webp" alt="תצוגת שעון אנלוגית" width="454" height="454"></div></li>
+      <li class="card shot mint"><h3 data-en="Parasha and Shabbat times">פרשה וזמני שבת</h3><p data-en="The weekly parasha in adjustable text size, plus start and end times by city.">פרשת השבוע בגודל טקסט מתכוונן, וזמני כניסה ויציאה לפי עיר.</p>
+        <div class="watch"><img class="screen" data-shot="parasha" aria-label="שעון עם פרשת השבוע וזמני השבת" data-en-label="Face with weekly parasha and Shabbat times" src="images/faces/amoled-stack-2.webp" alt="שעון עם פרשת השבוע וזמני השבת" width="454" height="454"></div></li>
+      <li class="card shot rose"><h3 data-en="No tracking">בלי מעקב</h3><p data-en="No sleep tracking, step tracking or auto brightness. In the app settings you choose whether to block step counting and heart-rate measurement. The app will not start while the heart-rate sensor is on. The barometer is not disabled.">בלי מעקב שינה, צעדים או בהירות אוטומטית. בהגדרות האפליקציה בוחרים אם לנטרל ספירת צעדים ומדידת דופק. כשחיישן הדופק פעיל האפליקציה לא מופעלת. חיישן הברומטר אינו מנוטרל.</p>
+        <div class="watch"><img class="screen" data-shot="heart" aria-label="אזהרת דופק פעיל באפליקציה" data-en-label="The app&#x27;s heart-rate warning" src="images/faces/amoled-heart-he.webp" alt="אזהרת דופק פעיל באפליקציה" width="454" height="454"></div></li>
+      <li class="card night"><h3 data-en="Brightness by time of day">בהירות לפי שעה</h3><p data-en="On AMOLED screens brightness changes through the day, with burn-in protection. Default:">במסכי AMOLED הבהירות משתנה לאורך היממה, עם הגנה מפני צריבה. ברירת המחדל:</p><dl class="bright"><div><dt dir="ltr">00:00–05:00</dt><dd><i style="--v:8%" aria-hidden="true"></i><span data-en="Extremely dark">כהה מאוד מאוד</span></dd></div><div><dt dir="ltr">05:00–07:00</dt><dd><i style="--v:34%" aria-hidden="true"></i><span data-en="Dark">כהה</span></dd></div><div><dt dir="ltr">07:00–10:00</dt><dd><i style="--v:66%" aria-hidden="true"></i><span data-en="Medium">בינוני</span></dd></div><div><dt dir="ltr">10:00–19:00</dt><dd><i style="--v:100%" aria-hidden="true"></i><span data-en="Bright">בהיר</span></dd></div><div><dt dir="ltr">19:00–23:00</dt><dd><i style="--v:34%" aria-hidden="true"></i><span data-en="Dark">כהה</span></dd></div><div><dt dir="ltr">23:00–00:00</dt><dd><i style="--v:18%" aria-hidden="true"></i><span data-en="Very dark">כהה מאוד</span></dd></div></dl></li>
+      <li class="card small"><h3 data-en="Reminder before Shabbat and holidays">תזכורת לפני שבת וחג</h3><p class="big" aria-hidden="true">20 · 30 · 40 · 60</p><p data-en="An alert 20, 30, 40 or 60 minutes before sunset, so you don&#x27;t forget to turn it on.">התראה 20, 30, 40 או 60 דקות לפני השקיעה, כדי לא לשכוח להפעיל.</p></li>
+      <li class="card small"><h3 data-en="Battery saving">חיסכון בסוללה</h3><p class="big" aria-hidden="true" dir="ltr">20–30%</p><p data-en="Usually about 20% to 30% for a full Shabbat, depending on model and battery health. At very low battery the app closes itself.">בדרך כלל כ־20% עד 30% לשבת שלמה, תלוי בדגם ובמצב הסוללה. בסוללה נמוכה מאוד האפליקציה נסגרת מעצמה.</p></li>
+      <li class="card langs-card"><h3 data-en="Hebrew and English">עברית ואנגלית</h3><p data-en="Menus in both languages. Cities for Shabbat times:">התפריטים בשתי השפות. הערים לזמני שבת:</p><ul class="cities"><li data-en="Eilat">אילת</li><li data-en="Ariel">אריאל</li><li data-en="Ashdod">אשדוד</li><li data-en="Beer Sheva">באר שבע</li><li data-en="Haifa">חיפה</li><li data-en="Jerusalem">ירושלים</li><li data-en="Petah Tikva">פתח תקווה</li><li data-en="Tel Aviv">תל אביב</li><li data-en="Manchester">מנצ'סטר</li><li data-en="Paris">פריז</li><li data-en="Strasbourg">שטרסבורג</li></ul><p class="fine" data-en="Low-memory models can choose only between Haifa, Jerusalem and Tel Aviv.">לדגמים עם מעט זיכרון יש את האפשרות לבחור בין חיפה, ירושלים ותל אביב בלבד.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="guide" id="guide">
+  <div class="wrap">
+    <h2 data-en="Before first use: one-time setup for your watch">לפני השימוש: הכנה חד־פעמית לפי השעון שלך</h2>
+    <p class="lead" data-en="Choose your series and screen type to get the matching settings. Menu names may differ slightly between models and software versions.">בוחרים סדרה וסוג מסך, ומקבלים את ההגדרות שמתאימות. שמות התפריטים בשעון עשויים להשתנות מעט בין דגמים ובין גרסאות תוכנה.</p>
+
+    <p class="ask" id="ask-lang" data-en="What language are your watch menus in?">באיזו שפה התפריטים בשעון שלך?</p>
+    <div class="picker" id="langs" role="group" aria-labelledby="ask-lang"></div>
+
+    <p class="ask" id="ask-series" data-en="Which series?">איזו סדרה?</p>
+    <div class="picker" id="series" role="group" aria-labelledby="ask-series"></div>
+    <div id="screen-wrap">
+      <p class="ask" id="ask-screen" data-en="Which screen?">איזה מסך?</p>
+      <div class="picker" id="screens" role="group" aria-labelledby="ask-screen"></div>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+    <div class="result" id="result"></div>
+    <noscript><p class="note" data-en="Enable JavaScript to see the instructions for your model.">כדי לראות את ההוראות לפי דגם צריך להפעיל JavaScript בדפדפן.</p></noscript>
+  </div>
+</section>
+
+<section id="use">
+  <div class="wrap">
+    <h2 data-en="Start &amp; exit">הפעלה ויציאה</h2>
+    <p class="lead" data-en="Everything is done on the watch itself, not the phone.">הכול נעשה מהשעון עצמו, לא מהטלפון.</p>
+    <div class="use">
+      <div>
+        <h3 data-en="Before Shabbat">לפני כניסת השבת</h3>
+        <ul>
+          <li data-en="Charge the watch.">מטעינים את השעון.</li>
+          <li data-en="Turn off the heart-rate sensor. This is required.">מכבים את חיישן הדופק. זו חובה.</li>
+          <li data-en="Recommended: turn off Bluetooth and Wi-Fi and enable battery saver.">מומלץ לכבות בלוטוס ו־Wi-Fi ולהפעיל חיסכון בסוללה.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-en="Start">הפעלה</h3>
+        <ul>
+          <li data-en="Press START (top right button).">לוחצים START (הכפתור הימני העליון).</li>
+          <li data-en="In the activity list, next to Run and Swim, choose ShabbatRon.">ברשימת הפעילויות, ליד ריצה ושחייה, בוחרים ShabbatRon.</li>
+          <li data-en="On the opening screen press START to lock.">במסך הפתיחה לוחצים START לנעילה.</li>
+          <li data-en="Customize before locking. The exact way for your watch is in the setup guide.">להתאמה אישית: לפני הנעילה. הדרך המדויקת לפי השעון מופיעה במדריך ההכנה.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-en="After Shabbat">אחרי השבת</h3>
+        <ul>
+          <li data-en="Long press START to exit.">לחיצה ארוכה על START ליציאה.</li>
+          <li data-en="Turn the heart-rate sensor back on.">מדליקים מחדש את חיישן הדופק.</li>
+          <li data-en="Restore Bluetooth and any settings you changed, if needed.">מחזירים בלוטוס והגדרות ששינית, אם צריך.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 data-en="FAQ">שאלות נפוצות</h2>
+    <details><summary data-en="I downloaded the app. Where is it?">הורדתי את האפליקציה. איפה היא?</summary><p data-en="In the watch&#x27;s activity list, next to Run and Swim. There is no launch screen in the phone app.">ברשימת הפעילויות בשעון, ליד ריצה ושחייה. אין מסך הפעלה באפליקציה בטלפון.</p></details>
+    <details><summary data-en="A red &quot;Heart Rate on&quot; message appears">מופיעה הודעה אדומה "דופק פעיל"</summary><p data-en="The app will not start while the heart-rate sensor is on. Turn it off in the watch settings and open the app again. The path is in the setup guide above.">האפליקציה לא מופעלת כשחיישן הדופק פעיל. מכבים אותו בהגדרות השעון ופותחים אותה שוב. הנתיב מופיע במדריך ההכנה למעלה.</p></details>
+    <details><summary data-en="The battery drains fast">הסוללה נגמרת מהר</summary><p data-en="Turn off Bluetooth and Wi-Fi and enable battery saver before starting. Battery use well above 30% per Shabbat may be due to the model or an old battery. Test on a weekday before relying on it.">מכבים בלוטוס ו־Wi-Fi ומפעילים חיסכון בסוללה לפני ההפעלה. צריכה גבוהה בהרבה מ־30% לשבת יכולה להיות קשורה לדגם או לסוללה ישנה. כדאי לבדוק ביום חול לפני שסומכים עליה לשבת.</p></details>
+    <details><summary data-en="How do I buy after the trial?">איך קונים אחרי תקופת הניסיון?</summary><p data-en="In the app&#x27;s settings menu choose &quot;Buy now&quot; and pay at &lt;a href=&quot;https://www.kzl.io/code&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;kzl.io/code&lt;/a&gt; with the code shown on the watch. The watch must be connected to your phone. The license is for one year and includes maintenance and calendar and Shabbat-time updates. No refunds, so check compatibility during the trial.">בתפריט ההגדרות באפליקציה בוחרים "רכישה עכשיו", ומשלמים באתר <a href="https://www.kzl.io/code" target="_blank" rel="noopener">kzl.io/code</a> עם הקוד שמופיע בשעון. השעון צריך להיות מחובר לטלפון. הרישיון לשנה וכולל תחזוקה ועדכון לוח השנה וזמני השבת. אין החזרים, לכן חשוב לבדוק התאמה בתקופת הניסיון.</p></details>
+    <details><summary data-en="I have an Instinct Crossover with physical hands">יש לי Instinct Crossover עם מחוגים פיזיים</summary><p data-en="The operating system gives apps no control over the hands, so they may hide the time and text. Check during the trial before buying.">מערכת ההפעלה לא נותנת לאפליקציה שליטה במחוגים, ולכן הם עלולים להסתיר את השעה והטקסט. בודקים בתקופת הניסיון לפני רכישה.</p></details>
+    <details><summary data-en="How do I know my watch is supported?">איך יודעים אם השעון שלי נתמך?</summary><p data-en="See &quot;Compatible Devices&quot; on the app&#x27;s Connect IQ page. That list is the authoritative one.">ברשימה "Compatible Devices" בדף האפליקציה ב־Connect IQ. זו הרשימה הקובעת.</p></details>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="wrap">
+    <h2 data-en="Download, set up and test before Shabbat">מורידים, מכינים ובודקים לפני שבת</h2>
+    <p data-en="Do a short weekday test: start, lock, check the screen looks good, and exit.">מומלץ לעשות ניסיון קצר ביום חול: להפעיל, לנעול, לבדוק שהמסך נראה טוב ולצאת.</p>
+    <div class="actions"><a class="btn btn-main" href="https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e" target="_blank" rel="noopener" data-en="Get it on Connect IQ">להורדה מ־Connect IQ</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-en="The app is meant to help with Shabbat observance. The developer takes no halachic responsibility; checking and use are the user&#x27;s responsibility. Features may change.">האפליקציה נועדה לסייע בשמירת שבת. אין למפתח אחריות הלכתית; הבדיקה והשימוש באחריות המשתמש. האפשרויות עשויות להשתנות.</p>
+    <p data-en="© 2026 Ron Nahari. Garmin and model names are trademarks of Garmin, which is not affiliated with this site.">© 2026 רון נהרי. Garmin ושמות הדגמים הם סימנים מסחריים של Garmin, ואין לה קשר לאתר זה.</p>
+  </div>
+</footer>
+
+<script src="js/watch-art.js"></script>
+<script src="js/menu-sim.js"></script>
+<script>
+/* תפריט בנייד */
+{
+  const nav = document.querySelector('nav'), btn = document.querySelector('.menu-btn');
+  const set = open => { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+  btn.onclick = () => set(!nav.classList.contains('open'));
+  nav.onclick = e => { if (e.target.closest('a')) set(false); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+}
+
+/* שפת הדף. L('עברית', 'English') */
+let page = new URLSearchParams(location.search).get('lang');
+try { page = page || localStorage.getItem('lang'); } catch {}
+page = page === 'en' ? 'en' : 'he';
+const L = (he, en) => page === 'en' ? en : he;
+
+/* ===== נתוני המדריך: כאן עורכים טקסטים ונתיבים ===== */
+const SERIES = [
+  /* קיבוץ לפי מבנה התפריטים, לפי מדריכי Garmin (לא לפי שם הסדרה) */
+  {id:'new', name:'fēnix 8 / FR 570 / 970', screens:['amoled','mip'],
+   models:{amoled:'fēnix 8 AMOLED, fēnix 8 Pro, Forerunner 570, Forerunner 970', mip:'fēnix 8 Solar'}},
+  {id:'fr', name:'Forerunner 165 / 265 / 965', screens:['amoled'],
+   models:{amoled:'Forerunner 165, 165 Music, 265, 965'}},
+  {id:'instinct', name:'Instinct', screens:['amoled','mip'],
+   models:{amoled:'Instinct 3 AMOLED, Instinct Crossover AMOLED', mip:'Instinct 2 / 2S / 2X, Instinct 3 Solar, Instinct E, Instinct Crossover'}},
+  {id:'fenix', name:'fēnix 7 / epix', screens:['amoled','mip'],
+   models:{amoled:'epix, epix Pro, fēnix E, ודגמי AMOLED בסדרות MARQ, tactix ו־quatix', mip:'fēnix 7, fēnix 7 Pro, Enduro, ודגמי Solar בסדרות tactix ו־quatix'},
+   en:{amoled:'epix, epix Pro, fēnix E, and AMOLED MARQ, tactix and quatix models', mip:'fēnix 7, fēnix 7 Pro, Enduro, and Solar tactix and quatix models'}},
+  {id:'venunew', name:'Venu 4 / X1 / vívoactive 6', screens:['amoled'], touch:true, fewButtons:true,
+   models:{amoled:'Venu 4, Venu X1, vívoactive 6'}},
+  {id:'venu', name:'Venu 3 / vívoactive 5', screens:['amoled','mip'], touch:true, fewButtons:true,
+   models:{amoled:'Venu, Venu 2, Venu 3, Venu 3S, Venu Sq 2, vívoactive 5', mip:'vívoactive 4, vívoactive 4S'}},
+  {id:'frmip', name:'Forerunner MIP', screens:['mip'],
+   models:{mip:'55, 255, 645 Music, 745, 945, 955'}},
+  {id:'fenix6', name:'fēnix 6', screens:['mip'],
+   models:{mip:'fēnix 6, 6 Pro, 6 Sapphire, quatix 6, tactix Delta'}},
+  {id:'other', name:'דגם אחר', enName:'Other model', screens:['amoled','mip'],
+   models:{amoled:'למשל Approach S70, D2, Descent MK3, MARQ', mip:'למשל MARQ מדור ראשון'},
+   en:{amoled:'e.g. Approach S70, D2, Descent MK3, MARQ', mip:'e.g. first-generation MARQ'}}
+];
+const screenName = k => k === 'amoled' ? L('AMOLED (צבעוני ובוהק)', 'AMOLED (vivid color)') : L('MIP / Solar (נראה היטב בשמש)', 'MIP / Solar (sunlight readable)');
+const seriesName = x => page === 'en' && x.enName || x.name;
+
+/* שמות התפריטים כפי שמופיעים בשעון בעברית */
+const MENU_HE = {'Watch Sensors':'חיישני שעון','Shortcut':'קיצור דרך','Disable':'השבתה','Touch':'מגע','Heart Rate Options':'אפשרויות דופק','Activity':'פעילות','Shortcuts':'קיצורי מקשים','None':'ללא','Watch Settings':'הגדרות השעון','Display & Brightness':'תצוגה ובהירות','Settings':'הגדרות','Sensors & Accessories':'חיישנים ואביזרים','Status':'סטטוס','Always On Display':'תצוגה שמופ\' תמיד','On':'מופעל','System':'מערכת','Display':'תצוגה','During Activity':'בזמן פעילות','Always On':'מופעל',
+  'Brightness':'בהירות','Max':'מקסימום','Focus Modes':'מצבי מיקוד','Activities':'פעילויות','Backlight / Display':'תאורה אחורית / תצוגה',
+  'Backlight or Display':'תאורה אחורית או תצוגה','Gesture':'מחווה','Off':'כבוי','Health & Wellness':'בריאות ורווחה',
+  'Wrist Heart Rate':'צמיד חיישן דופק','Touch Lock':'נעילת מגע','Touch During Activity':'מגע בזמן פעילות',
+  'Passcode':'סיסמה','Wallet Only':'ארנק בלבד','Backlight':'תאורה אחורית','Always':'מופעל תמיד'};
+const menu = name => Array.isArray(name) ? name[lang === 'he' ? 1 : 0] : lang === 'he' ? (MENU_HE[name] || name) : name;
+/* שם תפריט בתוך משפט */
+const term = (name, he) => `<bdi>${lang === 'he' ? (he || menu(name)) : name}</bdi>`;
+const trail = names => `<bdi dir="${lang === 'he' ? 'rtl' : 'ltr'}">${names.map(menu).join(' › ')}</bdi>`;
+
+/* מה שונה בין הקבוצות: נתיבי התפריטים לפי מדריכי Garmin */
+function stepsFor(s, screen){
+  const amoled = screen === 'amoled';
+  const id = s.id;
+  const instAmoled = id === 'instinct' && amoled;
+  const steps = [];
+
+  const hotKeys = ['Hot Keys','הגדר מקשים'];
+  const MENU_KEY = L('לחיצה ארוכה על MENU (הכפתור האמצעי בצד שמאל).', 'Long press MENU (middle left button).');
+  const opener = {
+    venunew: L('לוחצים על הכפתור העליון ובוחרים "הגדרות".', 'Press the top button and choose Settings.'),
+    venu: L('לחיצה ארוכה על כפתור התפריט (במדריך הוא מסומן B, ברוב הדגמים התחתון), ואז "הגדרות".', 'Long press the menu button (marked B in the manual, the lower one on most models), then Settings.'),
+    other: L('פותחים את הגדרות השעון, ברוב הדגמים בלחיצה ארוכה על הכפתור האמצעי בצד שמאל.', 'Open the watch settings, on most models by long pressing the middle left button.')
+  }[id] || MENU_KEY;
+
+  /* בסיס הנתיב של תצוגה בזמן פעילות */
+  const during = {
+    new: ['Watch Settings','Focus Modes','Activity','Display & Brightness'],
+    venunew: ['Settings','Focus Modes','Activity','Display & Brightness'],
+    fr: ['System','Display','During Activity'],
+    fenix: ['System','Display','During Activity'],
+    frmip: ['System','Display','During Activity'],
+    fenix6: ['System','Backlight','During Activity'],
+    instinct: amoled ? ['Settings','System','Display','During Activity'] : ['System','Backlight','During Activity'],
+    venu: ['Settings','System','Display','During Activity'],
+    other: ['System','Display','During Activity']
+  }[id];
+  const aod = id === 'venu' ? ['Always On','תמיד מופעל'] : instAmoled || id === 'new' || id === 'venunew' ? ['Always On Display','תצוגה שמופעלת תמיד'] : 'Always On Display';
+  const gesture = id === 'new' || id === 'venunew' ? ['Gesture','מחוות השכמה']
+    : instAmoled || id === 'fenix' ? ['Wrist Gesture','מחוות פרק כף היד']
+    : 'Gesture';
+
+  if (amoled) {
+    steps.push({t:L('משאירים את המסך דולק בזמן פעילות', 'Keep the screen on during activity'), d:L('בלי זה המסך ייכבה באמצע השבת. ', 'Without this the screen turns off during Shabbat. ') + opener,
+      p:[...during, aod, 'On']});
+    steps.push({t:L('בהירות הפעילות למקסימום', 'Set activity brightness to maximum'),
+      d: L('מעלים את הבהירות עד הסוף. האפליקציה מעמעמת בעצמה לפי השעה.', 'Turn brightness all the way up. The app dims by itself according to the time.')
+        + (id === 'venu' ? L(' ב־Venu 3 הבהירות נמצאת במסך "תצוגה" עצמו.', ' On Venu 3 brightness sits on the Display screen itself.') : ''),
+      p: id === 'venu' ? ['Settings','System','Display','Brightness'] : [...during, 'Brightness']});
+  }
+  steps.push({t:L('מכבים הדלקת תאורה בתנועת יד', 'Turn off the wrist-gesture light'),
+    d: amoled ? L('באותו אזור הגדרות של התצוגה.', 'In the same display settings.')
+      : id === 'new' ? L('ב־fēnix 8 Solar השם הוא "מחוות השכמה או תאורה אחורית במחווה".', 'On fēnix 8 Solar the item also mentions the gesture backlight.')
+      : opener,
+    p:[...during, gesture, 'Off']});
+
+  const hrPath = {
+    new: ['Watch Settings','Health & Wellness','Wrist Heart Rate'],
+    venunew: ['Settings','Health & Wellness','Wrist Heart Rate'],
+    venu: ['Settings','Watch Sensors','Wrist Heart Rate'],
+    instinct: amoled ? ['Settings','Sensors & Accessories','Wrist Heart Rate'] : ['Sensors & Accessories','Wrist Heart Rate'],
+    fenix: ['Sensors & Accessories','Wrist Heart Rate'],
+    fenix6: ['Heart Rate Options']
+  }[id] || ['Health & Wellness','Wrist Heart Rate'];
+  const hrOpen = id === 'fenix6'
+    ? L('ממסך הדופק (widget) לוחצים לחיצה ארוכה על MENU.', 'From the heart-rate widget, long press MENU.')
+    : instAmoled ? MENU_KEY + L(' נכנסים להגדרות ⚙.', ' Open Settings ⚙.')
+    : opener;
+  const hrExtra = id === 'other' ? L(` בחלק מהדגמים זה תחת ${term('Sensors & Accessories')}.`, ` On some models it is under ${term('Sensors & Accessories')}.`) : '';
+  steps.push({weekly:true, t:L('מכבים את חיישן הדופק', 'Turn off the heart-rate sensor'),
+    d: hrOpen + ' ' + L('משנים את "סטטוס" ל"כבוי". האפליקציה לא מופעלת כשהחיישן פעיל.', 'Set Status to Off. The app will not start while the sensor is on.') + hrExtra,
+    p:[...hrPath, 'Status', 'Off']});
+
+  /* מגע */
+  const lockTitle = L('מסתירים את סמל המנעול', 'Hide the lock icon');
+  if (id === 'new') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע.', 'On touchscreen models.'), p:['Watch Settings','Display & Brightness','Touch Lock','Off']});
+  if (id === 'venunew') steps.push({t:lockTitle, d:L('כדאי לוודא שנעילת המגע כבויה.', 'Make sure Touch Lock is off.'), p:['Settings','Display & Brightness','Touch Lock','Off']});
+  if (id === 'fenix') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע מכבים את המגע בזמן פעילות.', 'On touchscreen models turn touch off during activity.'), p:['System','Touch','During Activity','Off']});
+  if (id === 'fr' || id === 'venu' || id === 'other') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע מכבים את המגע בזמן פעילות, אם האפשרות מופיעה. המיקום המדויק לא מפורט במדריך של Garmin.', 'On touchscreen models turn off touch during activity, if shown. The Garmin manual does not spell out where it is.')});
+
+  /* קוד נעילה */
+  if (id !== 'fenix6') {
+    const base = {new:['Watch Settings','System'], venunew:['Settings','System'], venu:['Settings','System'],
+      instinct: amoled ? ['Settings','System'] : ['System'], other:['System']}[id] || ['System'];
+    const wallet = id === 'venunew' || instAmoled;
+    const off = id === 'new';
+    steps.push({t:L('קוד נעילה: רק לארנק', 'Passcode: wallet only'),
+      d:L('רלוונטי רק אם הגדרת קוד או Garmin Pay. ', 'Relevant only if you set a passcode or Garmin Pay. ') + (
+        wallet ? L(`בוחרים ${term('Wallet Only')}. `, `Choose ${term('Wallet Only')}. `)
+        : off ? L(`בוחרים ${term('Wallet Only')}, אם מופיע. במדריך של fēnix 8 מופיעה רק האפשרות ${term('Off')}, שמשביתה את הקוד.`, `Choose ${term('Wallet Only')} if shown. The fēnix 8 manual lists only ${term('Off')}, which disables the passcode.`)
+        : L(`בוחרים ${term('Wallet Only')}, אם מופיע. המדריך של הקבוצה הזו לא מפרט את האפשרויות.`, `Choose ${term('Wallet Only')} if shown. The manual for this group does not list the options.`))
+        + L(` לא לבחור ${term('Always On','מופעל תמיד')}, אחרת האפליקציה תצא כשהשעון יורד מהיד.`, ` Do not choose ${term('Always On')}, or the app will exit when the watch leaves your wrist.`)
+        + (id === 'instinct' && !amoled ? L(' ב־Instinct 2 אין קוד נעילה.', ' Instinct 2 has no passcode.') : ''),
+      p: wallet || off ? [...base, 'Passcode', 'Passcode', 'Wallet Only'] : [...base, 'Passcode']});
+  }
+
+  /* קיצור דרך על לחיצה ארוכה */
+  const free = L('מפנים את הלחיצה הארוכה על START', 'Free up the long press on START');
+  const why = L('זו הדרך לצאת ממצב שבת.', 'That press is how you exit Shabbat mode.');
+  if (id === 'new') steps.push({t:free,
+    d:L(`ב־fēnix 8 לחיצה ארוכה על START פותחת כברירת מחדל ${term('Voice Command','פקודה קולית')}. בוחרים במקומה ${term('None')}, כי זו הדרך לצאת ממצב שבת. ב־570 וב־970 מבטלים כל קיצור שהוגדר שם.`, `On fēnix 8 a long press on START opens ${term('Voice Command')} by default. Set it to ${term('None')}, because that press is how you exit Shabbat mode. On 570 and 970, remove any shortcut set there.`),
+    p:['Watch Settings','System','Shortcuts',['Hold START','לחיצה ארוכה על START'],'None']});
+  else {
+    const p = {
+      fr:['System',hotKeys], fenix:['System',hotKeys], fenix6:['System',hotKeys],
+      instinct: amoled ? ['Settings','System',hotKeys] : ['System',hotKeys],
+      venunew:['Settings','System','Shortcuts'],
+      venu:['Settings','Shortcut']
+    }[id];
+    const how = id === 'venu' ? L(`בוחרים את הכפתור העליון ואז ${term('Disable')}. `, `Choose the top button, then ${term('Disable')}. `)
+      : L('אם הוגדר קיצור דרך ללחיצה ארוכה על START, מבטלים אותו. ', 'If a shortcut is assigned to a long press on START, remove it. ');
+    steps.push({t:free, d:how + why + (id === 'fr' ? L(' במדריך של 165 לא מופיע תפריט כזה.', ' The 165 manual lists no such menu.') : ''), p});
+  }
+  return steps;
+}
+
+function notesFor(s, screen){
+  const n = [];
+  const id = s.id;
+  if (id === 'instinct' && screen === 'mip') n.push(L('ב־Instinct Crossover המחוגים הפיזיים עלולים להסתיר את התצוגה. חשוב לבדוק לפני רכישה.', 'On Instinct Crossover the physical hands may hide the display. Check before buying.'));
+  if (['instinct','venu','venunew','frmip'].includes(id)) n.push(L('לדגמים עם מעט זיכרון יש את האפשרות לבחור בין חיפה, ירושלים ותל אביב בלבד.', 'Low-memory models can choose only between Haifa, Jerusalem and Tel Aviv.'));
+  if (s.fewButtons) n.push(L('בשעון עם מסך מגע ומעט כפתורים, START הוא הכפתור הימני העליון.', 'On touchscreen watches with few buttons, START is the top right button.'));
+  if (id === 'new') n.push(lang === 'he'
+    ? L('השמות "פעילות", "ללא", "פקודה קולית" ו"לחיצה ארוכה על START" לא מופיעים במדריך בעברית. בשעון הם עשויים להיות מנוסחים אחרת.', 'The Hebrew names for Activity, None, Voice Command and Hold START are not in the Hebrew manual. The watch may word them differently.')
+    : L('שמות התפריטים לפי מדריך fēnix 8 וסרטון הדרכה. עדכון תוכנה בשעון יכול לשנות אותם.', 'Menu names follow the fēnix 8 manual and a walkthrough video. A watch software update may change them.'));
+  if (id === 'fr') n.push(L('שמות התפריטים לפי מדריכי Garmin בעברית. עדכון תוכנה בשעון יכול לשנות אותם.', "Menu names follow Garmin's Hebrew owner's manuals. A watch software update may change them."));
+  if (['fenix','venunew','venu','frmip','fenix6'].includes(id) || (id === 'instinct' && screen === 'mip'))
+    n.push(L('ההוראות לקבוצה הזו לפי המדריך של Garmin ועדיין לא נבדקו על שעון. חלק מהשמות עשויים להופיע בשעון אחרת.', "These instructions follow Garmin's manual and have not been checked on a watch yet. Some names may differ."));
+  if (id === 'venunew') n.push(L('השם "פעילות" במצבי המיקוד לא מופיע במדריך בעברית.', 'The Activity focus mode name is not spelled out in the manual.'));
+  if (id === 'venu') n.push(L('ההוראות לפי Venu 3 ו־vívoactive 5. בדגמים ישנים יותר ברשימה התפריטים לא נבדקו.', 'Based on Venu 3 and vívoactive 5. Menus on the older models listed were not checked.'));
+  if (screen === 'mip') n.push(L('במסך MIP התאורה נשארת חלשה וקבועה.', 'On MIP screens the backlight stays low and constant.'));
+  return n;
+}
+
+function onWatch(s, screen){
+  const custom = s.touch
+    ? L('לחיצה ארוכה על המסך במסך הפתיחה (או לחיצה ארוכה על START).', 'long press the screen on the opening screen (or long press START).')
+    : L('לחיצה ארוכה על START במסך הפתיחה, בערך שנייה.', 'long press START on the opening screen for about a second.');
+  const open = (s.id === 'instinct' && screen === 'mip')
+    ? L('מסך פתיחה מצומצם: "מצב שבת", לנעילה START, ליציאה לחיצה ארוכה על START.', 'A compact opening screen: "Shabbat Mode", START to lock, long press START to exit.')
+    : screen === 'mip'
+      ? L('מסך הפתיחה מזכיר לוודא ש"מחווה" בזמן פעילות כבויה.', 'The opening screen reminds you to make sure gestures are off during activity.')
+      : L('מסך הפתיחה ממליץ להפעיל חיסכון בסוללה ולכבות בלוטוס.', 'The opening screen suggests enabling battery saver and turning Bluetooth off.');
+  const bright = screen === 'amoled' ? L('בתפריט ההגדרות יש גם בחירת בהירות.', 'The settings menu also has a brightness option.') : L('בתפריט ההגדרות אין בחירת בהירות.', 'The settings menu has no brightness option.');
+  return `<div class="on-watch"><h4>${L('מה תראו באפליקציה', 'What you will see in the app')}</h4><p>${open}</p><p>${L('להתאמה אישית:', 'To customize:')} ${custom} ${bright}</p></div>`;
+}
+
+/* ===== תצוגת המדריך ===== */
+const el = id => document.getElementById(id);
+let series = SERIES[0], screen = 'amoled', lang = page;
+
+function buttons(box, items, current, onPick){
+  box.replaceChildren(...items.map(([id,label]) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.setAttribute('aria-pressed', id === current);
+    b.onclick = () => { const i = [...box.children].indexOf(b); onPick(id); box.children[i].focus(); };
+    return b;
+  }));
+}
+
+function render(){
+  if (!series.screens.includes(screen)) screen = series.screens[0];
+  buttons(el('langs'), [['he','עברית'],['en','English']], lang, id => { lang = id; render(); });
+  buttons(el('series'), SERIES.map(s => [s.id, seriesName(s)]), series.id, id => { series = SERIES.find(s => s.id === id); render(); });
+  el('screen-wrap').hidden = series.screens.length < 2;
+  buttons(el('screens'), series.screens.map(k => [k, screenName(k)]), screen, id => { screen = id; render(); });
+
+  const path = p => `<ul class="path" dir="${lang === 'he' ? 'rtl' : 'ltr'}" aria-label="${L('נתיב בתפריט', 'Menu path')}">${p.map(v => `<li><span dir="auto">${menu(v)}</span></li>`).join('')}</ul>`;
+  const all = stepsFor(series, screen);
+  const weekly = all.filter(x => x.weekly).map(x => `<div class="weekly"><h4>${L('לפני כל שבת', 'Before every Shabbat')}: ${x.t}</h4><p>${x.d}</p>${path(x.p)}</div>`).join('');
+  const steps = all.filter(x => !x.weekly).map(x => `<li><div><h4>${x.t}</h4><p>${x.d}</p>${x.p ? path(x.p) : ''}${
+    (x.alt || []).map(([model, p]) => `<p class="model">${model}</p>${path(p)}`).join('')}</div></li>`).join('');
+  const simId = screen === 'amoled' ? {new:'fenix8', fr:'fr965', instinct:'instinct'}[series.id] : null;
+  /* ל־fēnix 8 יש מסכים גם באנגלית; לשאר רק בעברית */
+  const sim = lang === 'he' || simId === 'fenix8' ? simId : null;
+  el('result').innerHTML =
+    `<h3>${seriesName(series)}, ${L('מסך ', '')}${screen === 'amoled' ? 'AMOLED' : 'MIP / Solar'}${L('', ' screen')}</h3>
+     <p>${(page === 'en' && series.en || series.models)[screen]}</p>
+     ${notesFor(series, screen).map(t => `<p class="note">${t}</p>`).join('')}
+     ${sim ? '<div class="sim" id="sim"></div>' : ''}
+     ${simId && !sim && page === 'en' ? '<p class="note">A step-by-step watch simulation is available for Hebrew watch menus: choose עברית above.</p>' : ''}
+     <ol class="steps">${steps}</ol>${weekly}${onWatch(series, screen)}`;
+  if (sim) window.MenuSim.mount(el('sim'), sim, page === 'en', lang);
+  el('status').textContent = `${L('מוצגות הוראות', 'Showing instructions')}: ${seriesName(series)}, ${screen === 'amoled' ? 'AMOLED' : 'MIP'}`;
+}
+
+/* ===== תצוגות השעון (תמונות מוכנות ב-images/faces) ===== */
+{
+  const FACES = [['classic','קלאסי','Classic',false],['line','שורה: חלול ומלא','Row: outline and solid',true],['stack','שעה מעל דקות','Hour over minutes',true],['diag','אלכסון','Diagonal',true],
+    ['white','לבן חלק','Plain white',false],['date','נחושת עם תאריך','Copper with date',false],['brass','נחושת עם ספרות','Copper with numbers',false],['gray','אפור עם ספרות','Gray with numbers',false]]
+    .map(([id, name, en, colored]) => ({id, name, en, colored}));
+  const MINUTE = [['לבן','#FFFFFF','White'],['כתום','#FF8C1A','Orange'],['אדום','#FF3B30','Red'],['ירוק','#34C759','Green'],['טורקיז','#1ED6D6','Turquoise'],['צהוב','#FFD60A','Yellow'],['סגול','#B066FF','Purple']];
+  const state = {face:'line', color:3};
+  let beforeInstinct = null;
+  const val = id => el(id).value;
+
+  /* שם הקובץ של התמונה לפי הבחירות */
+  function file(screen, mode, face){
+    if (mode !== 'locked') return `images/faces/${screen}-${mode}-${page}.webp`;
+    if (screen === 'instinct') return `images/faces/instinct-${face.id}-${page}.webp`;
+    return `images/faces/${screen}-${face.id}${face.colored ? '-' + state.color : ''}.webp`;
+  }
+  const show = (node, src) => { if (node.getAttribute('src') !== src) node.src = src; };
+
+  const thumbs = FACES.map(f => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    const c = document.createElement('img');
+    c.alt = ''; c.width = c.height = 454; c.loading = 'lazy';
+    b.append(c, document.createElement('span'));
+    b.onclick = () => { state.face = f.id; beforeInstinct = null; draw(); };
+    el('thumbs').append(b);
+    return {f, b, c};
+  });
+  const swatches = MINUTE.map(([name, color], i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.style.background = color;
+    b.onclick = () => { state.color = i; draw(); };
+    el('swatches').append(b);
+    return b;
+  });
+
+  /* ב-Instinct מוצגות רק התצוגה הקלאסית והאנלוגית הלבנה */
+  const onInstinct = f => f.id === 'classic' || f.id === 'white';
+
+  function draw(){
+    thumbs.forEach(({f, b}) => b.lastChild.textContent = L(f.name, f.en));
+    swatches.forEach((b, i) => b.setAttribute('aria-label', L('דקות בצבע ' + MINUTE[i][0], MINUTE[i][2] + ' minutes')));
+    show(document.querySelector('[data-shot="heart"]'), `images/faces/amoled-heart-${page}.webp`);
+    const screen = val('o-screen'), mode = val('o-state');
+    const instinct = screen === 'instinct';
+    const selected = FACES.find(f => f.id === state.face);
+    if (instinct && !onInstinct(selected)) { beforeInstinct = state.face; state.face = 'classic'; }
+    else if (!instinct && beforeInstinct) { state.face = beforeInstinct; beforeInstinct = null; }
+    const face = FACES.find(f => f.id === state.face);
+    el('swatches').hidden = instinct || !face.colored || mode !== 'locked';
+    show(el('big-face'), file(screen, mode, face));
+    thumbs.forEach(({f, b, c}) => {
+      b.hidden = instinct && !onInstinct(f);
+      b.setAttribute('aria-pressed', f.id === state.face);
+      if (!b.hidden) show(c, file(screen, 'locked', f));
+    });
+    swatches.forEach((b, i) => b.setAttribute('aria-pressed', i === state.color));
+    el('face-caption').textContent = mode === 'locked' ? L(face.name, face.en) : el('o-state').selectedOptions[0].textContent;
+  }
+  document.querySelectorAll('.controls select').forEach(s => s.onchange = draw);
+  /* החלפת שפת הדף */
+  const originals = new Map();
+  const title = document.title;
+  function applyLang(){
+    const en = page === 'en';
+    document.documentElement.lang = page;
+    document.documentElement.dir = en ? 'ltr' : 'rtl';
+    document.title = en ? 'ShabbatRon +: Shabbat mode for Garmin watches' : title;
+    document.querySelectorAll('[data-en]').forEach(n => {
+      if (!originals.has(n)) originals.set(n, n.innerHTML);
+      n.innerHTML = en ? n.dataset.en : originals.get(n);
+    });
+    document.querySelectorAll('[data-en-label]').forEach(n => {
+      if (!n.dataset.heLabel) n.dataset.heLabel = n.getAttribute('aria-label');
+      n.setAttribute('aria-label', en ? n.dataset.enLabel : n.dataset.heLabel);
+    });
+    const b = document.querySelector('.lang-btn');
+    b.textContent = en ? 'עברית' : 'English';
+    b.lang = en ? 'he' : 'en';
+    render();
+    draw();
+  }
+  document.querySelector('.lang-btn').onclick = () => {
+    page = page === 'en' ? 'he' : 'en';
+    lang = page;
+    try { localStorage.setItem('lang', page); } catch {}
+    applyLang();
+  };
+  applyLang();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# app source, builds and keys never go here
+*.mc
+*.jungle
+*.prg
+*.iq
+developer_key*
+*.der
+*.pem
+*.key
+.env*
+
+# private media and sources
+*.mp4
+*.mov
+*.heic
+photos/
