@@ -225,6 +225,7 @@ nav a[aria-current=page]{color:#fff;text-decoration:underline}
 
 /* דירוג */
 .hero .rating{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px;font-size:1.05rem}
+.hero .rating>span:last-child{white-space:nowrap}
 .stars{--r:5;direction:ltr;font-size:1.3rem;letter-spacing:2px;background:linear-gradient(90deg,var(--flame) calc(var(--r) / 5 * 100%),#ffffff40 0);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* שלושה שלבים */
