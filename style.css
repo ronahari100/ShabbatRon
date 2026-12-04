@@ -216,3 +216,43 @@ footer a{color:#f1dcdd}
   section{padding-block:56px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a,button{transition:none}}
+
+/* עמוד המדריך */
+.guide{padding-block:40px 76px}
+.guide h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+.back{display:inline-block;min-height:44px;padding-block:8px;margin-bottom:8px;font-weight:700}
+nav a[aria-current=page]{color:#fff;text-decoration:underline}
+
+/* דירוג */
+.hero .rating{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:14px;font-size:1.05rem}
+.stars{--r:5;direction:ltr;font-size:1.3rem;letter-spacing:2px;background:linear-gradient(90deg,var(--flame) calc(var(--r) / 5 * 100%),#ffffff40 0);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* שלושה שלבים */
+.setup{background:var(--white);text-align:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;list-style:none;counter-reset:t;margin-block:28px 32px}
+.three li{counter-increment:t;background:var(--paper);border-radius:20px;padding:24px 18px;font-weight:700}
+.three li::before{content:counter(t);display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:var(--ruby);color:#fff}
+.setup .btn{font-size:1.25rem;padding:16px 40px;box-shadow:0 14px 28px -14px #2a070c99}
+
+/* תגובות */
+.quotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;list-style:none}
+.quotes li{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.quotes cite{font-style:normal;font-weight:700;color:var(--muted);font-size:1rem}
+
+/* מחיר */
+.price{padding-block:0 20px}
+.price-card{max-width:640px;margin-inline:auto;text-align:center;background:var(--white);border:2px solid var(--flame);border-radius:28px;padding:36px clamp(18px,5vw,44px);box-shadow:0 30px 50px -36px #2a070c99}
+.price-card .amount{font-family:'Suez One',serif;font-size:2.8rem;line-height:1.2;color:var(--ruby);margin-top:18px}
+.price-card .per{font-weight:700}
+.price-card ul{list-style:none;text-align:start;margin-block:22px 26px}
+.price-card li{position:relative;padding-inline-start:28px;margin-bottom:10px}
+.price-card li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--ruby);font-weight:700}
+.price-card .fine{font-size:.95rem;color:var(--muted);margin-top:14px}
+
+/* יצירת קשר */
+.contact{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px;font-weight:700}
+.btn-contact{background:var(--wine-2);color:#fff}
+.btn-contact:hover{background:var(--wine)}
+
+@media(max-width:1000px){.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.quotes,.three{grid-template-columns:minmax(0,1fr)}}

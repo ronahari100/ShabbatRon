@@ -8,7 +8,7 @@
 
 **[⬇ Get it on Connect IQ](https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e)**
 
-[Website](https://ronahari100.github.io/ShabbatRon/) · [Watch setup guide](https://ronahari100.github.io/ShabbatRon/#guide) · [Questions](https://github.com/ronahari100/ShabbatRon/issues)
+[Website](https://ronahari100.github.io/ShabbatRon/) · [Watch setup guide](https://ronahari100.github.io/ShabbatRon/guide.html) · [Questions](https://github.com/ronahari100/ShabbatRon/issues)
 
 <img src="screenshot.png" width="760" alt="The ShabbatRon + website">
 
@@ -23,7 +23,7 @@ ShabbatRon + shows the time all through Shabbat, so the watch is just a watch.
 - **Full lock:** buttons and touchscreen are disabled. You exit only with a long press on START.
 - **Always-on display** with digital and analog faces.
 - **Weekly parasha and Shabbat times** by city.
-- **No tracking:** the app will not start while the heart-rate sensor is on.
+- **Sensor control:** by default the app will not lock while the heart-rate sensor is on.
 - **Brightness by time of day** on AMOLED screens, with burn-in protection.
 
 14-day free trial with every feature.

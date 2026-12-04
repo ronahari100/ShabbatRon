@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShabbatRon +: הגדרת השעון לפי דגם</title>
+<meta name="description" content="מדריך הגדרה חד־פעמית של שעון Garmin לפני השימוש ב־ShabbatRon +, לפי סדרה וסוג מסך.">
+<link rel="icon" href="images/faces/amoled-stack-2.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;700&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@700&family=Suez+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-en-title="ShabbatRon +: watch setup by model">
+<a class="skip" href="#main" data-en="Skip to content">דילוג לתוכן</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><img src="images/faces/amoled-stack-2.webp" alt=""><bdi dir="ltr">ShabbatRon +</bdi></a>
+    <button type="button" class="lang-btn" lang="en">English</button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-en="Menu">תפריט</button>
+    <nav id="menu" aria-label="ניווט ראשי" data-en-label="Main navigation">
+      <a href="index.html#features" data-en="What&#x27;s inside">מה יש באפליקציה</a>
+      <a href="index.html#faces" data-en="Watch faces">תצוגות השעון</a>
+      <a href="guide.html" aria-current="page" data-en="Watch setup">הכנה לפי שעון</a>
+      <a href="index.html#use" data-en="Start &amp; exit">הפעלה ויציאה</a>
+      <a href="index.html#faq" data-en="FAQ">שאלות נפוצות</a>
+      <a href="index.html#download" data-en="Download">הורדה</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="guide" id="guide">
+  <div class="wrap">
+    <a class="back" href="index.html" data-en="Back to the main page">חזרה לדף הראשי</a>
+    <h1 data-en="Before first use: one-time setup for your watch">לפני השימוש: הכנה חד־פעמית לפי השעון שלך</h1>
+    <p class="lead" data-en="Choose your series and screen type to get the matching settings. Menu names may differ slightly between models and software versions.">בוחרים סדרה וסוג מסך, ומקבלים את ההגדרות שמתאימות. שמות התפריטים בשעון עשויים להשתנות מעט בין דגמים ובין גרסאות תוכנה.</p>
+
+    <p class="ask" id="ask-lang" data-en="What language are your watch menus in?">באיזו שפה התפריטים בשעון שלך?</p>
+    <div class="picker" id="langs" role="group" aria-labelledby="ask-lang"></div>
+
+    <p class="ask" id="ask-series" data-en="Which series?">איזו סדרה?</p>
+    <div class="picker" id="series" role="group" aria-labelledby="ask-series"></div>
+    <div id="screen-wrap">
+      <p class="ask" id="ask-screen" data-en="Which screen?">איזה מסך?</p>
+      <div class="picker" id="screens" role="group" aria-labelledby="ask-screen"></div>
+    </div>
+    <p class="sr" id="status" role="status"></p>
+    <div class="result" id="result"></div>
+    <noscript><p class="note" data-en="Enable JavaScript to see the instructions for your model.">כדי לראות את ההוראות לפי דגם צריך להפעיל JavaScript בדפדפן.</p></noscript>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="mailto:ronahari1000@gmail.com" data-en="Contact me by email">יצירת קשר במייל</a></p>
+    <p data-en="The app is meant to help with Shabbat observance. The developer takes no halachic responsibility; checking and use are the user&#x27;s responsibility. Features may change.">האפליקציה נועדה לסייע בשמירת שבת. אין למפתח אחריות הלכתית; הבדיקה והשימוש באחריות המשתמש. האפשרויות עשויות להשתנות.</p>
+    <p data-en="© 2026 Ron Nahari. Garmin and model names are trademarks of Garmin, which is not affiliated with this site.">© 2026 רון נהרי. Garmin ושמות הדגמים הם סימנים מסחריים של Garmin, ואין לה קשר לאתר זה.</p>
+  </div>
+</footer>
+
+<script src="js/watch-art.js"></script>
+<script src="js/menu-sim.js"></script>
+<script src="js/common.js"></script>
+<script src="js/guide.js"></script>
+<script>applyLang();</script>
+</body>
+</html>
