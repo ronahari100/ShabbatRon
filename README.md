@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="icon.png" width="88" alt="ShabbatRon + logo">
+<img src="icon.png" width="88" alt="ShabbatRon logo">
 
-# ShabbatRon +
+# ShabbatRon
 
 **Shabbat mode for Garmin watches.**
 
@@ -10,7 +10,7 @@
 
 [Website](https://ronahari100.github.io/ShabbatRon/) · [Watch setup guide](https://ronahari100.github.io/ShabbatRon/guide.html) · [Questions](https://github.com/ronahari100/ShabbatRon/issues)
 
-<img src="screenshot.png" width="760" alt="The ShabbatRon + website">
+<img src="screenshot.png" width="760" alt="The ShabbatRon website">
 
 </div>
 
@@ -18,7 +18,7 @@
 
 ## What it does
 
-ShabbatRon + shows the time all through Shabbat, so the watch is just a watch.
+ShabbatRon shows the time all through Shabbat, so the watch is just a watch.
 
 - **Full lock:** buttons and touchscreen are disabled. You exit only with a long press on START.
 - **Always-on display** with digital and analog faces.
