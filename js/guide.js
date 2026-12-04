@@ -166,14 +166,18 @@ function onWatch(s, screen){
 }
 
 /* ===== תצוגת המדריך ===== */
-let series = SERIES[0], screen = 'amoled', lang = page;
+/* הדגם והמסך נשמרים, כדי שקישור guide.html#weekly יפתח ביום שישי את השעון שנבחר */
+const saved = key => { try { return localStorage.getItem(key); } catch { return null; } };
+const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
+const partFromHash = () => location.hash === '#weekly' ? 'weekly' : 'once';
+let series = SERIES.find(s => s.id === saved('series')) || SERIES[0], screen = saved('screen') || 'amoled', lang = page, part = partFromHash();
 
 function buttons(box, items, current, onPick){
   box.replaceChildren(...items.map(([id,label]) => {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = label;
     b.setAttribute('aria-pressed', id === current);
-    b.onclick = () => { const i = [...box.children].indexOf(b); onPick(id); box.children[i].focus(); };
+    b.onclick = () => { const i = [...box.children].indexOf(b); onPick(id); if (box.isConnected) box.children[i].focus(); };
     return b;
   }));
 }
@@ -181,13 +185,13 @@ function buttons(box, items, current, onPick){
 function render(){
   if (!series.screens.includes(screen)) screen = series.screens[0];
   buttons(el('langs'), [['he','עברית'],['en','English']], lang, id => { lang = id; render(); });
-  buttons(el('series'), SERIES.map(s => [s.id, seriesName(s)]), series.id, id => { series = SERIES.find(s => s.id === id); render(); });
+  buttons(el('series'), SERIES.map(s => [s.id, seriesName(s)]), series.id, id => { series = SERIES.find(s => s.id === id); save('series', id); render(); });
   el('screen-wrap').hidden = series.screens.length < 2;
-  buttons(el('screens'), series.screens.map(k => [k, screenName(k)]), screen, id => { screen = id; render(); });
+  buttons(el('screens'), series.screens.map(k => [k, screenName(k)]), screen, id => { screen = id; save('screen', id); render(); });
 
   const path = p => `<ul class="path" dir="${lang === 'he' ? 'rtl' : 'ltr'}" aria-label="${L('נתיב בתפריט', 'Menu path')}">${p.map(v => `<li><span dir="auto">${menu(v)}</span></li>`).join('')}</ul>`;
   const all = stepsFor(series, screen);
-  const weekly = all.filter(x => x.weekly).map(x => `<div class="weekly"><h4>${L('לפני כל שבת', 'Before every Shabbat')}: ${x.t}</h4><p>${x.d}</p>${path(x.p)}</div>`).join('');
+  const weekly = all.filter(x => x.weekly).map(x => `<div class="weekly"><h4>${x.t}</h4><p>${x.d}</p>${path(x.p)}</div>`).join('');
   const steps = all.filter(x => !x.weekly).map(x => `<li><div><h4>${x.t}</h4><p>${x.d}</p>${x.p ? path(x.p) : ''}${
     (x.alt || []).map(([model, p]) => `<p class="model">${model}</p>${path(p)}`).join('')}</div></li>`).join('');
   const simId = screen === 'amoled' ? {new:'fenix8', fr:'fr965', instinct:'instinct'}[series.id] : null;
@@ -197,11 +201,21 @@ function render(){
     `<h3>${seriesName(series)}, ${L('מסך ', '')}${screen === 'amoled' ? 'AMOLED' : 'MIP / Solar'}${L('', ' screen')}</h3>
      <p>${(page === 'en' && series.en || series.models)[screen]}</p>
      ${notesFor(series, screen).map(t => `<p class="note">${t}</p>`).join('')}
+     <div class="picker tabs" id="parts" role="group" aria-label="${L('מתי עושים', 'When to do it')}"></div>
      ${sim ? '<div class="sim" id="sim"></div>' : ''}
      ${simId && !sim && page === 'en' ? '<p class="note">A step-by-step watch simulation is available for Hebrew watch menus: choose עברית above.</p>' : ''}
-     <ol class="steps">${steps}</ol>${weekly}${onWatch(series, screen)}`;
-  if (sim) window.MenuSim.mount(el('sim'), sim, page === 'en', lang);
+     ${part === 'weekly' ? weekly : `<ol class="steps">${steps}</ol>${onWatch(series, screen)}`}`;
+  buttons(el('parts'), [['once', L('הגדרה חד־פעמית', 'One-time setup')], ['weekly', L('לפני כל שבת', 'Before every Shabbat')]], part, id => {
+    part = id;
+    history.replaceState(null, '', id === 'weekly' ? '#weekly' : location.pathname + location.search);
+    render();
+    el('parts').querySelector('[aria-pressed=true]').focus();
+  });
+  if (sim) window.MenuSim.mount(el('sim'), sim, page === 'en', lang, part);
   el('status').textContent = `${L('מוצגות הוראות', 'Showing instructions')}: ${seriesName(series)}, ${screen === 'amoled' ? 'AMOLED' : 'MIP'}`;
 }
 
 onLang.push(toggled => { if (toggled) lang = page; render(); });
+addEventListener('hashchange', () => { if (location.hash === '#weekly' || !location.hash) { part = partFromHash(); render(); } });
+/* מי שנכנס מהקישור השבועי רוצה לראות מיד את ההוראה */
+if (part === 'weekly') addEventListener('load', () => setTimeout(() => el('parts').scrollIntoView({behavior:'instant'}), 150));

@@ -115,9 +115,9 @@ window.MenuSim = (() => {
   }
 
   const MODELS = {
-    fenix8:{build:fenix8, note:'לפי התפריטים של fēnix 8.', noteEn:'Based on the fēnix 8 menus.', at:0, cls:'m-f8'},
-    fr965:{screens:FR965, note:'לפי תפריטים בעברית של Forerunner 965.', noteEn:'Based on the Hebrew menus of a Forerunner 965.', at:0},
-    instinct:{screens:INSTINCT, note:'לפי תפריטים בעברית של Instinct AMOLED Tactical.', noteEn:'Based on the Hebrew menus of an Instinct AMOLED Tactical.', at:0, cls:'m-inst'}
+    fenix8:{build:fenix8, note:'לפי התפריטים של fēnix 8.', noteEn:'Based on the fēnix 8 menus.', cls:'m-f8'},
+    fr965:{screens:FR965, note:'לפי תפריטים בעברית של Forerunner 965.', noteEn:'Based on the Hebrew menus of a Forerunner 965.'},
+    instinct:{screens:INSTINCT, note:'לפי תפריטים בעברית של Instinct AMOLED Tactical.', noteEn:'Based on the Hebrew menus of an Instinct AMOLED Tactical.', cls:'m-inst'}
   };
 
   const row = r => `<div class="m-row${r.sel ? ' sel' : ''}${r.green ? ' green' : ''}${r.center ? ' center' : ''}">${r.icon ? `<i class="m-icon">${r.icon}</i>` : ''}<span>${r.t}${r.sub ? `<small>${r.sub}</small>` : ''}</span>${
@@ -131,7 +131,6 @@ window.MenuSim = (() => {
 
   /* תרגום ההסברים; מסכי השעון עצמם נשארים בעברית, כמו בצילומים */
   const EN = {
-    'חד־פעמי':'One-time', 'לפני כל שבת':'Before every Shabbat',
     [`במסך השעון: ${MENU}.`]:'On the watch face: long press MENU (middle left button).',
     'גוללים לסוף הרשימה ובוחרים "מערכת".':'Scroll to the end of the list and choose "מערכת" (System).',
     'בוחרים "תצוגה".':'Choose "תצוגה" (Display).',
@@ -157,30 +156,34 @@ window.MenuSim = (() => {
     'לוחצים עד שכתוב "כבוי".':'Press until it reads "כבוי" (Off).'
   };
 
-  function mount(box, id, en, ml){
-    const model = MODELS[id], SCREENS = model.build ? model.build(ml, en) : model.screens;
+  /* part: 'once' או 'weekly'. המסכים של החלק החד־פעמי באים ראשונים */
+  function mount(box, id, en, ml, part){
+    const model = MODELS[id], all = model.build ? model.build(ml, en) : model.screens;
+    const SCREENS = all.filter(s => (s.part === all[0].part) === (part !== 'weekly'));
+    /* כל לשונית זוכרת את הצעד שלה */
+    const pos = model.pos || (model.pos = {});
+    let at = Math.min(pos[part] || 0, SCREENS.length - 1);
     const t = he => en && !model.build ? EN[he] || he : he;
     const ltr = model.build && ml !== 'he';
     box.innerHTML = `<h4>${en ? 'Simulation: how it looks on the watch' : 'הדמיה: כך זה נראה בשעון'}</h4>
       <p class="sim-note">${en ? model.noteEn : model.note}</p>
       <div class="sim-watch" dir="ltr">${window.WatchArt.body(id)}<div class="m-screen ${model.cls || ''}${ltr ? ' m-ltr' : ''}" dir="${ltr ? 'ltr' : 'rtl'}" aria-hidden="true"></div><b class="m-key" aria-hidden="true">MENU</b></div>
-      <div class="sim-text" aria-live="polite"><p class="sim-part"></p><p class="sim-say"></p></div>
+      <div class="sim-text" aria-live="polite"><p class="sim-say"></p></div>
       <div class="sim-nav"><button type="button" data-d="-1">${en ? 'Back' : 'הקודם'}</button><span></span><button type="button" data-d="1">${en ? 'Next' : 'הבא'}</button></div>`;
     const q = s => box.querySelector(s);
     const [prev, next] = box.querySelectorAll('button');
     function show(){
-      const s = SCREENS[model.at];
+      const s = SCREENS[at];
       q('.m-screen').innerHTML = face(s, id);
       q('.k-menu').classList.toggle('on', !!s.watchface);
       q('.m-key').hidden = !s.watchface;
-      q('.sim-part').textContent = t(s.part);
       q('.sim-say')[model.build ? 'innerHTML' : 'textContent'] = t(s.say);
-      q('.sim-nav span').textContent = en ? `Step ${model.at + 1} of ${SCREENS.length}` : `צעד ${model.at + 1} מתוך ${SCREENS.length}`;
-      prev.setAttribute('aria-disabled', model.at === 0);
-      next.setAttribute('aria-disabled', model.at === SCREENS.length - 1);
+      q('.sim-nav span').textContent = en ? `Step ${at + 1} of ${SCREENS.length}` : `צעד ${at + 1} מתוך ${SCREENS.length}`;
+      prev.setAttribute('aria-disabled', at === 0);
+      next.setAttribute('aria-disabled', at === SCREENS.length - 1);
     }
     box.querySelectorAll('button').forEach(b => b.onclick = () => {
-      model.at = Math.min(SCREENS.length - 1, Math.max(0, model.at + +b.dataset.d));
+      at = pos[part] = Math.min(SCREENS.length - 1, Math.max(0, at + +b.dataset.d));
       show();
     });
     show();
