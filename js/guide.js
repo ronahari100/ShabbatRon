@@ -157,8 +157,6 @@ function notesFor(s, screen){
   const n = [];
   const id = s.like || s.id;
   if (id === 'instinct' && screen === 'mip') n.push(L('ב־Instinct Crossover המחוגים הפיזיים עלולים להסתיר את התצוגה. חשוב לבדוק לפני רכישה.', 'On Instinct Crossover the physical hands may hide the display. Check before buying.'));
-  if (['instinct','venu','venunew','frmip'].includes(id)) n.push(L('בדגמים בעלי זיכרון מוגבל ניתן לבחור בין ירושלים, תל אביב וחיפה בלבד.', 'On models with limited memory you can choose only Jerusalem, Tel Aviv or Haifa.'));
-  if (screen === 'mip') n.push(L('במסך MIP התאורה נשארת חלשה וקבועה.', 'On MIP screens the backlight stays low and constant.'));
   return n;
 }
 
