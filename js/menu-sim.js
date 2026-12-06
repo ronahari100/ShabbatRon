@@ -29,7 +29,10 @@ window.MenuSim = (() => {
     {part:WEEKLY, say:'בוחרים "צמיד חיישן דופק".', title:'בריאות ורווחה',
      rows:[{t:'צמיד חיישן דופק', sel:true}, {t:'אוקסימטר דופק', sub:'לפי דרישה'}]},
     {part:WEEKLY, say:'לוחצים על "סטטוס". מופיע "אוטומטי".', title:'צמיד חיישן דופק', rows:status('אוטומטי')},
-    {part:WEEKLY, say:'לוחצים פעם נוספת, עד שכתוב "כבוי".', title:'צמיד חיישן דופק', rows:status('כבוי')}
+    {part:WEEKLY, say:'לוחצים פעם נוספת, עד שכתוב "כבוי".', title:'צמיד חיישן דופק', rows:status('כבוי')},
+    {part:WEEKLY, say:'ואם עוד לא כיבית: ב"מערכת" בוחרים "צליל ורטט".', title:'מערכת', rows:[{t:'צליל ורטט', sel:true}, {t:'תצוגה'}]},
+    {part:WEEKLY, say:'מוודאים ש"חוש המישוש" כבוי.', title:'צליל ורטט',
+     rows:[{t:'חוש המישוש', sub:'כבוי', toggle:false, sel:true}, {t:'צלילי התראה', sub:'כבוי'}]}
   ];
 
   /* Instinct AMOLED Tactical, לפי סרטון מהשעון */
@@ -112,7 +115,11 @@ window.MenuSim = (() => {
       {part:weekly, say:L(`בוחרים ${q(whr)}.`, `Choose ${q(whr)}.`), title:health,
        rows:[{t:whr, sel:true}, {t:n('אוקסימטר דופק', 'Pulse Oximeter'), sub:n('לפי דרישה', 'On Demand')}]},
       {part:weekly, say:L(`לוחצים על ${q(status)}. מופיע ${q(auto)}.`, `Press ${q(status)}. It shows ${q(auto)}.`), title:whr, rows:hr(auto)},
-      {part:weekly, say:L(`משנים ל${q(off)}.`, `Change it to ${q(off)}.`), title:whr, rows:hr(off)}
+      {part:weekly, say:L(`משנים ל${q(off)}.`, `Change it to ${q(off)}.`), title:whr, rows:hr(off)},
+      {part:weekly, say:L(`ואם עוד לא כיבית: ב${q(activity)} (מצבי מיקוד) בוחרים ${q(sound)}.`, `If not done yet: in ${q(activity)} (Focus Modes) choose ${q(sound)}.`), title:activity,
+       rows:[{t:sound, sel:true}, {t:display}]},
+      {part:weekly, say:L(`מוודאים ש${q(sysVib)} כבוי.`, `Make sure ${q(sysVib)} is off.`), title:sound,
+       rows:[{t:n('התראות יעד', 'Target Alerts'), sub:off}, {t:sysVib, sub:off, sel:true}]}
     ];
   }
 
@@ -139,6 +146,8 @@ window.MenuSim = (() => {
     'בוחרים "בזמן פעילות".':'Choose "בזמן פעילות" (During Activity).',
     'מוודאים ש"תצוגה שמופ\' תמיד" מופעלת (המתג ירוק).':'Make sure Always On Display is on (green switch).',
     'חוזרים ל"מערכת" ובוחרים "צליל ורטט".':'Go back to "מערכת" (System) and choose "צליל ורטט" (Sound & Vibe).',
+    'ואם עוד לא כיבית: ב"מערכת" בוחרים "צליל ורטט".':'If not done yet: in "מערכת" (System) choose "צליל ורטט" (Sound & Vibe).',
+    'מוודאים ש"חוש המישוש" כבוי.':'Make sure "חוש המישוש" (Haptics) is off.',
     'מכבים את "חוש המישוש".':'Turn off "חוש המישוש" (Haptics).',
     'גוללים ל"מחווה" ומוודאים שהיא כבויה.':'Scroll to "מחווה" (Gesture) and make sure it is off.',
     'בוחרים "בריאות ורווחה".':'Choose "בריאות ורווחה" (Health & Wellness).',
