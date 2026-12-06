@@ -80,13 +80,13 @@ function stepsFor(s, screen){
 
   /* רטט מערכת / חוש המישוש: במסך מגע נוגעים בטעות, והרטט מפעיל מסך */
   const vibTitle = L('מכבים את רטט המערכת', 'Turn off system vibration');
-  if (amoled && ['new','venunew','venu'].includes(id)) steps.push({both:true, t:vibTitle,
+  if (amoled && ['new','venunew','venu'].includes(id)) steps.push({t:vibTitle,
     d:L('מומלץ בשעון עם מסך מגע. ההגדרה נמצאת בתוך מצב המיקוד של פעילות.', 'Recommended on touchscreen watches. The setting is inside the Activity focus mode.'),
     p:[id === 'new' ? 'Watch Settings' : 'Settings','Focus Modes','Activity','Add','Sound & Vibe','System Vibration','Off']});
-  else if (id === 'fr' || amoled && id === 'fenix') steps.push({both:true, t:L('מכבים את חוש המישוש (רטט)', 'Turn off haptics (vibration)'),
+  else if (id === 'fr' || amoled && id === 'fenix') steps.push({t:L('מכבים את חוש המישוש (רטט)', 'Turn off haptics (vibration)'),
     d:L('מומלץ בשעון עם מסך מגע.', 'Recommended on touchscreen watches.'),
     p:['System','Sound & Vibe','Haptics','Off']});
-  else if (id === 'other' && amoled) steps.push({both:true, t:vibTitle,
+  else if (id === 'other' && amoled) steps.push({t:vibTitle,
     d:L('בדגמים עם מסך מגע מומלץ לכבות את הרטט של המערכת, אם האפשרות מופיעה (בדרך כלל תחת "צליל ורטט").', 'On touchscreen models it is recommended to turn off system vibration, if shown (usually under Sound & Vibe).')});
 
   const hrPath = {
@@ -197,7 +197,7 @@ function render(){
 
   const path = p => `<ul class="path" dir="${lang === 'he' ? 'rtl' : 'ltr'}" aria-label="${L('נתיב בתפריט', 'Menu path')}">${p.map(v => `<li><span dir="auto">${menu(v)}</span></li>`).join('')}</ul>`;
   const all = stepsFor(series, screen);
-  const weekly = [...all.filter(x => x.weekly), ...all.filter(x => x.both)].map(x => `<div class="weekly"><h4>${x.t}</h4><p>${x.d}</p>${path(x.p)}</div>`).join('');
+  const weekly = all.filter(x => x.weekly).map(x => `<div class="weekly"><h4>${x.t}</h4><p>${x.d}</p>${path(x.p)}</div>`).join('');
   const steps = all.filter(x => !x.weekly).map(x => `<li><div><h4>${x.t}</h4><p>${x.d}</p>${x.p ? path(x.p) : ''}${
     (x.alt || []).map(([model, p]) => `<p class="model">${model}</p>${path(p)}`).join('')}</div></li>`).join('');
   const simId = screen === 'amoled' ? {new:'fenix8', fr:'fr965', instinct:'instinct'}[series.id] : null;
