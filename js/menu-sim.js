@@ -73,7 +73,7 @@ window.MenuSim = (() => {
     const press = L(`במסך השעון: ${MENU}.`, 'On the watch face: long press MENU (middle left button).');
     const settings = n('הגדרות השעון', 'Watch Settings'), focus = n('מצבי מיקוד', 'Focus Modes'), activity = n('פעילות', 'Activity');
     const display = n('תצוגה ובהירות', 'Display & Brightness'), system = n('מערכת', 'System'), shortcuts = n('קיצורי מקשים', 'Shortcuts');
-    const bright = n('בהירות', 'Brightness'), aod = n('תצוגה שמופעלת תמיד', 'Always On Display'), gesture = n('מחוות השכמה', 'Gesture');
+    const bright = n('בהירות', 'Brightness'), aod = n('תצוגה שמופעלת תמיד', 'Always On Display'), gesture = n('מחוות השכמה', 'Gesture'), touchLock = n('נעילת מגע', 'Touch Lock');
     const health = n('בריאות ורווחה', 'Health & Wellness'), whr = n('צמיד חיישן דופק', 'Wrist Heart Rate'), status = n('סטטוס', 'Status');
     const off = n('כבוי', 'Off'), on = n('מופעל', 'On'), auto = n('אוטומטי', 'Auto'), none = n('ללא', 'None');
     const sound = n('צליל ורטט', 'Sound & Vibe'), sysVib = n('רטט מערכת', 'System Vibration');
@@ -94,6 +94,8 @@ window.MenuSim = (() => {
       {part:once, say:L(`מוודאים ש${q(aod)} מופעלת.`, `Make sure ${q(aod)} is on.`), title:display, rows:lit(on, 1)},
       {part:once, say:L(`גוללים ל${q(gesture)} ומוודאים שהיא כבויה.`, `Scroll to ${q(gesture)} and make sure it is off.`),
        rows:[{t:n('שינוי צבע', 'Red Shift'), sub:off}, {t:gesture, sub:off, sel:true}, {t:n('זמן קצוב', 'Timeout')}]},
+      {part:once, say:L(`באותו מסך גוללים ל${q(touchLock)} ומוודאים שהיא כבויה.`, `On the same screen scroll to ${q(touchLock)} and make sure it is off.`), title:display,
+       rows:[{t:gesture, sub:off}, {t:touchLock, sub:off, sel:true}]},
       {part:once, say:L(`חוזרים לרשימת ${q(activity)} ובוחרים ${q(sound)}.`, `Go back to the ${q(activity)} list and choose ${q(sound)}.`), title:activity,
        rows:[{t:sound, sel:true}, {t:display}]},
       {part:once, say:L(`מכבים את ${q(sysVib)}.`, `Turn off ${q(sysVib)}.`), title:sound,

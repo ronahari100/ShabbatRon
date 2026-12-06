@@ -108,8 +108,8 @@ function stepsFor(s, screen){
 
   /* מגע */
   const lockTitle = L('מסתירים את סמל המנעול', 'Hide the lock icon');
-  if (id === 'new') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע.', 'On touchscreen models.'), p:['Watch Settings','Display & Brightness','Touch Lock','Off']});
-  if (id === 'venunew') steps.push({t:lockTitle, d:L('כדאי לוודא שנעילת המגע כבויה.', 'Make sure Touch Lock is off.'), p:['Settings','Display & Brightness','Touch Lock','Off']});
+  if (id === 'new') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע.', 'On touchscreen models.'), p:[...during, 'Touch Lock', 'Off']});
+  if (id === 'venunew') steps.push({t:lockTitle, d:L('כדאי לוודא שנעילת המגע כבויה.', 'Make sure Touch Lock is off.'), p:[...during, 'Touch Lock', 'Off']});
   if (id === 'fenix') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע מכבים את המגע בזמן פעילות.', 'On touchscreen models turn touch off during activity.'), p:['System','Touch','During Activity','Off']});
   if (id === 'fr' || id === 'venu' || id === 'other') steps.push({t:lockTitle, d:L('בדגמים עם מסך מגע מכבים את המגע בזמן פעילות, אם האפשרות מופיעה.', 'On touchscreen models turn off touch during activity, if shown.')});
 
