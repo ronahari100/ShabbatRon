@@ -223,7 +223,7 @@ footer a{color:#f1dcdd}
 
 /* עמוד המדריך */
 .guide{padding-block:40px 76px}
-.guide h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+.guide h1,.devices h1{font-size:clamp(1.9rem,4.5vw,2.8rem)}
 .back{display:inline-block;min-height:44px;padding-block:8px;margin-bottom:8px;font-weight:700}
 nav a[aria-current=page]{color:#fff;text-decoration:underline}
 
