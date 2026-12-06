@@ -25,7 +25,7 @@ const SERIES = [
    models:{amoled:'למשל Approach S70, D2, Descent MK3, MARQ', mip:'למשל MARQ מדור ראשון'},
    en:{amoled:'e.g. Approach S70, D2, Descent MK3, MARQ', mip:'e.g. first-generation MARQ'}}
 ];
-const screenName = k => k === 'amoled' ? L('AMOLED (צבעוני ובוהק)', 'AMOLED (vivid color)') : L('MIP / Solar (נראה היטב בשמש)', 'MIP / Solar (sunlight readable)');
+const screenName = k => k === 'amoled' ? 'AMOLED' : 'MIP';
 const seriesName = x => page === 'en' && x.enName || x.name;
 
 /* שמות התפריטים כפי שמופיעים בשעון בעברית */
@@ -206,7 +206,7 @@ function render(){
   /* ל־fēnix 8 יש מסכים גם באנגלית; לשאר רק בעברית */
   const sim = lang === 'he' || simId === 'fenix8' ? simId : null;
   el('result').innerHTML =
-    `<h3>${seriesName(series)}, ${L('מסך ', '')}${screen === 'amoled' ? 'AMOLED' : 'MIP / Solar'}${L('', ' screen')}</h3>
+    `<h3>${seriesName(series)}, ${L('מסך ', '')}${screen === 'amoled' ? 'AMOLED' : 'MIP'}${L('', ' screen')}</h3>
      <p>${(page === 'en' && series.en || series.models)[screen]}</p>
      ${notesFor(series, screen).map(t => `<p class="note">${t}</p>`).join('')}
      <div class="picker tabs" id="parts" role="group" aria-label="${L('מתי עושים', 'When to do it')}"></div>
