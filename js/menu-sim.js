@@ -176,7 +176,7 @@ window.MenuSim = (() => {
     fenix8:{build:fenix8, note:'לפי התפריטים של fēnix 8.', noteEn:'Based on the fēnix 8 menus.', cls:'m-f8'},
     fr965:{screens:FR965, note:'לפי תפריטים בעברית של Forerunner 965.', noteEn:'Based on the Hebrew menus of a Forerunner 965.'},
     venu4:{build:(ml, en) => venu(ml, en, false), note:'לפי תפריטים בעברית של Venu 4.', noteEn:'Based on the Hebrew menus of a Venu 4.', cls:'m-venu', key:'key-top'},
-    x1:{build:(ml, en) => venu(ml, en, true), note:'לפי תפריטים בעברית של Venu 4. ב־Venu X1 התפריטים זהים, והמסך מרובע.', noteEn:'Based on the Hebrew menus of a Venu 4. Venu X1 has the same menus on a square screen.', cls:'m-venu m-square', key:'key-top key-square'},
+    x1:{build:(ml, en) => venu(ml, en, true), note:'', noteEn:'', cls:'m-venu m-square', key:'key-top key-square'},
     instinct:{screens:INSTINCT, note:'לפי תפריטים בעברית של Instinct AMOLED Tactical.', noteEn:'Based on the Hebrew menus of an Instinct AMOLED Tactical.', cls:'m-inst'}
   };
 
@@ -228,7 +228,7 @@ window.MenuSim = (() => {
     const t = he => en && !model.build ? EN[he] || he : he;
     const ltr = model.build && ml !== 'he';
     box.innerHTML = `<h4>${en ? 'Simulation: how it looks on the watch' : 'הדמיה: כך זה נראה בשעון'}</h4>
-      <p class="sim-note">${en ? model.noteEn : model.note}</p>
+      ${model.note ? `<p class="sim-note">${en ? model.noteEn : model.note}</p>` : ''}
       <div class="sim-watch${model.key ? ` ${model.key}` : ''}" dir="ltr">${window.WatchArt.body(id)}<div class="m-screen ${model.cls || ''}${ltr ? ' m-ltr' : ''}" dir="${ltr ? 'ltr' : 'rtl'}" aria-hidden="true"></div><b class="m-key" aria-hidden="true">${model.key ? (en ? 'Top' : 'עליון') : 'MENU'}</b></div>
       <div class="sim-text" aria-live="polite"><p class="sim-say"></p></div>
       <div class="sim-nav"><button type="button" data-d="-1">${en ? 'Back' : 'הקודם'}</button><span></span><button type="button" data-d="1">${en ? 'Next' : 'הבא'}</button></div>`;
