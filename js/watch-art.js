@@ -43,6 +43,25 @@ window.WatchArt = (() => {
       ${label(210, 155, 'LIGHT')}${label(180, 155, 'UP·MENU', 8)}${label(150, 155, 'DOWN')}${label(-30, 155, 'START', 8)}${label(30, 155, 'BACK')}
       <text x="200" y="385" text-anchor="middle" font-size="13" font-weight="900" letter-spacing="2.5" fill="#d6d8de">GARMIN</text>`,
 
+    /* Venu 4: גוף עגול ודק, מסגרת מתכת חלקה, שני כפתורים בצד ימין */
+    venu4: () => `
+      <path d="M134 0H266L258 96H142Z M142 364H258L266 460H134Z" fill="url(#strap)"/>
+      ${[24, 46, 414, 436].map(y => `<rect x="188" y="${y - 3}" width="24" height="6" rx="3" fill="#050506"/>`).join('')}
+      ${button(-32, 150, 16, 36, true)}${button(32, 150, 16, 36)}
+      <circle cx="200" cy="230" r="158" fill="url(#case)" stroke="#0a0a0c" stroke-width="2"/>
+      <circle cx="200" cy="230" r="150" fill="#0c0d10" stroke="#7d8088" stroke-width="2"/>
+      <circle cx="200" cy="230" r="141" fill="#000"/>`,
+
+    /* Venu X1: גוף מרובע ודק עם פינות מעוגלות, שני כפתורים בצד ימין */
+    x1: () => `
+      <path d="M140 0H260L256 70H144Z M144 390H256L260 460H140Z" fill="url(#strap)"/>
+      ${[20, 42, 418, 440].map(y => `<rect x="188" y="${y - 3}" width="24" height="6" rx="3" fill="#050506"/>`).join('')}
+      <g class="k-menu"><rect x="342" y="150" width="14" height="40" rx="5" fill="url(#btn)" stroke="#0b0b0d"/></g>
+      <rect x="342" y="270" width="14" height="40" rx="5" fill="url(#btn)" stroke="#0b0b0d"/>
+      <rect x="48" y="78" width="304" height="304" rx="58" fill="url(#case)" stroke="#0a0a0c" stroke-width="2"/>
+      <rect x="57" y="87" width="286" height="286" rx="50" fill="#0c0d10" stroke="#7d8088" stroke-width="2"/>
+      <rect x="64" y="94" width="272" height="272" rx="44" fill="#000"/>`,
+
     /* Instinct AMOLED Tactical: גוף מחוזק עם ברגים, לוחית תחתונה ורצועת בד */
     instinct: () => `
       <path d="M112 0H288L280 96H120Z M120 364H280L288 460H112Z" fill="url(#nylon)"/>
@@ -82,6 +101,18 @@ window.WatchArt = (() => {
       <g font-family="Roboto,sans-serif" font-weight="700" font-size="13" fill="#fff" text-anchor="middle">
         <text x="70" y="145">⛅ 15°</text><text x="132" y="145">▲ 36</text><text x="100" y="168" font-size="12">0622 ☀ 1635</text>
       </g>`,
+    /* כמו פרצוף השעון בסרטון מה־Venu 4 */
+    venu4: () => `
+      <defs><linearGradient id="vh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#e0306a"/></linearGradient>
+      <linearGradient id="vm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ff9ac0"/></linearGradient></defs>
+      <g font-family="'Roboto Condensed',Roboto,sans-serif" font-weight="700">
+        <text x="100" y="40" text-anchor="middle" font-size="10" fill="#9aa0aa" letter-spacing="1.5">GARMIN</text>
+        <text x="134" y="104" text-anchor="middle" font-size="66" fill="url(#vh)">10</text>
+        <text x="134" y="166" text-anchor="middle" font-size="66" fill="url(#vm)">20</text>
+        <text x="58" y="72" text-anchor="middle" font-size="12" fill="#fff" font-family="'Noto Sans Hebrew',sans-serif">א׳ 6</text>
+        <g font-size="12" fill="#fff"><text x="36" y="102"><tspan fill="#4aa3ff">▮</tspan> 54</text><text x="36" y="128"><tspan fill="#31c46a">▲</tspan> 848</text><text x="36" y="154"><tspan fill="#ff4d6d">♥</tspan> 62</text></g>
+      </g>`,
+
     fenix8: () => `
       <g fill="none" stroke-width="6">
         ${[['#8d4bd1', 215, 240], ['#2f7fe0', 244, 269], ['#31c46a', 273, 298], ['#f2c230', 302, 327], ['#ef5a3c', 331, 356]].map(([c, a, b]) => {
@@ -109,6 +140,6 @@ window.WatchArt = (() => {
 
   return {
     body: id => `<svg viewBox="0 0 400 460" aria-hidden="true">${defs}${CASES[id]()}</svg>`,
-    face: id => `<svg class="m-dial" viewBox="0 0 200 200" direction="ltr">${FACES[id]()}</svg>`
+    face: id => `<svg class="m-dial" viewBox="0 0 200 200" direction="ltr">${(FACES[id] || FACES.venu4)()}</svg>`
   };
 })();

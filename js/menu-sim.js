@@ -118,13 +118,59 @@ window.MenuSim = (() => {
     ];
   }
 
+  /* Venu 4 / vívoactive 6 ו־Venu X1: מסך מגע, לפי סרטונים מ־Venu 4. אותם מסכים, צורה שונה */
+  function venu(ml, en){
+    const L = (he, eng) => en ? eng : he;
+    const q = name => `"<bdi>${name}</bdi>"`;
+    const once = L(ONCE, 'One-time'), weekly = L(WEEKLY, 'Before every Shabbat');
+    const open = L('במסך השעון לוחצים על הכפתור העליון.', 'On the watch face press the top button.');
+    const gearScreen = {say:L('נוגעים ב־⚙ כדי לפתוח את "הגדרות".', 'Tap ⚙ to open "הגדרות" (Settings).'),
+      rows:[{t:'א׳ 6 · 10:20', plain:true}, {t:'עריכה'}, {t:'⚙', center:true, sel:true}]};
+    const setList = sel => ({title:'הגדרות', rows:[{t:'קישוריות', icon:'⌚'}, {t:'מצבי מיקוד', icon:'◎', sel:sel === 'focus'}, {t:'בריאות ורווחה', icon:'♥', sel:sel === 'health'}]});
+    const focus = {title:'מצבי מיקוד', rows:[{t:'שינה', icon:'☾'}, {t:'מיקוד הפעילות', head:true}, {t:'פעילות', icon:'🏃', sel:true}]};
+    const add = sel => ({title:'הוספה', rows:[{t:'הודעות והתראות', more:true}, {t:'צליל ורטט', more:true, sel:sel === 'sound'}, {t:'תצוגה ובהירות', more:true, sel:sel === 'display'}]});
+    const choice = (title, sel) => ({title, rows:[{t:'כבוי', sel:sel === 'off'}, {t:'מופעל', sel:sel === 'on'}]});
+    const intro = [
+      {say:open, watchface:true},
+      gearScreen,
+      {say:L('גוללים ובוחרים "מצבי מיקוד".', 'Scroll and choose "מצבי מיקוד" (Focus Modes).'), ...setList('focus')},
+      {say:L('תחת "מיקוד הפעילות" בוחרים "פעילות".', 'Under "מיקוד הפעילות" choose "פעילות" (Activity).'), ...focus}
+    ];
+    return [
+      ...intro.map(x => ({part:once, ...x})),
+      {part:once, say:L('גוללים לחלק "תצוגה ובהירות" ומוודאים ש"תצוגה שמופעלת תמיד" מופעלת.', 'Scroll to the "תצוגה ובהירות" (Display & Brightness) part and make sure Always On Display is on.'),
+       rows:[{t:'תצוגה ובהירות', head:true}, {t:'תצוגה שמופעלת תמיד', sub:'מופעל', icon:'☀', sel:true}, {t:'התראת השכמה', sub:'מופעל', icon:'☀'}]},
+      {part:once, say:L('ממשיכים לגלול ומוודאים ש"נעילת מגע" כבויה.', 'Keep scrolling and make sure "נעילת מגע" (Touch Lock) is off.'),
+       rows:[{t:'התראת השכמה', sub:'מופעל', icon:'☀'}, {t:'נעילת מגע', sub:'כבוי', icon:'☀', sel:true}, {t:'הוספה', btn:true}]},
+      {part:once, say:L('בתחתית הרשימה נוגעים ב"הוספה".', 'At the bottom of the list tap "הוספה" (Add).'),
+       rows:[{t:'נעילת מגע', sub:'כבוי', icon:'☀'}, {t:'הוספה', btn:true, sel:true}, {t:'ברירות מחדל', btn:true}]},
+      {part:once, say:L('בוחרים "תצוגה ובהירות".', 'Choose "תצוגה ובהירות" (Display & Brightness).'), ...add('display')},
+      {part:once, say:L('גוללים ובוחרים "מחוות השכמה".', 'Scroll and choose "מחוות השכמה" (Wake Gesture).'), title:'תצוגה ובהירות',
+       rows:[{t:'שינוי צבע', icon:'☀'}, {t:'מחוות השכמה', sel:true}, {t:'זמן קצוב'}]},
+      {part:once, say:L('בוחרים "כבוי".', 'Choose "כבוי" (Off).'), ...choice('מחוות השכמה', 'off')},
+      {part:once, say:L('שוב נוגעים ב"הוספה", והפעם בוחרים "צליל ורטט".', 'Tap "הוספה" (Add) again, this time choose "צליל ורטט" (Sound & Vibe).'), ...add('sound')},
+      {part:once, say:L('גוללים ובוחרים "רטט מערכת".', 'Scroll and choose "רטט מערכת" (System Vibration).'), title:'צליל ורטט',
+       rows:[{t:'צלילי לחצנים', icon:'◉'}, {t:'רטט מערכת', sel:true}]},
+      {part:once, say:L('בוחרים "כבוי".', 'Choose "כבוי" (Off).'), ...choice('רטט מערכת', 'off')},
+      {part:weekly, say:open, watchface:true},
+      {part:weekly, ...gearScreen},
+      {part:weekly, say:L('גוללים ובוחרים "בריאות ורווחה".', 'Scroll and choose "בריאות ורווחה" (Health & Wellness).'), ...setList('health')},
+      {part:weekly, say:L('בוחרים "צמיד חיישן דופק".', 'Choose "צמיד חיישן דופק" (Wrist Heart Rate).'), title:'בריאות ורווחה',
+       rows:[{t:'צמיד חיישן דופק', sel:true}, {t:'אוקסימטר דופק'}]},
+      {part:weekly, say:L('נוגעים ב"סטטוס" עד שכתוב "כבוי".', 'Tap "סטטוס" (Status) until it reads "כבוי" (Off).'), title:'צמיד חיישן דופק',
+       rows:[{t:'סטטוס', sub:'כבוי', toggle:false, sel:true}]}
+    ];
+  }
+
   const MODELS = {
     fenix8:{build:fenix8, note:'לפי התפריטים של fēnix 8.', noteEn:'Based on the fēnix 8 menus.', cls:'m-f8'},
     fr965:{screens:FR965, note:'לפי תפריטים בעברית של Forerunner 965.', noteEn:'Based on the Hebrew menus of a Forerunner 965.'},
+    venu4:{build:venu, note:'לפי תפריטים בעברית של Venu 4.', noteEn:'Based on the Hebrew menus of a Venu 4.', cls:'m-venu', key:'key-top'},
+    x1:{build:venu, note:'לפי תפריטים בעברית של Venu 4. ב־Venu X1 התפריטים זהים, והמסך מרובע.', noteEn:'Based on the Hebrew menus of a Venu 4. Venu X1 has the same menus on a square screen.', cls:'m-venu m-square', key:'key-top key-square'},
     instinct:{screens:INSTINCT, note:'לפי תפריטים בעברית של Instinct AMOLED Tactical.', noteEn:'Based on the Hebrew menus of an Instinct AMOLED Tactical.', cls:'m-inst'}
   };
 
-  const row = r => `<div class="m-row${r.sel ? ' sel' : ''}${r.green ? ' green' : ''}${r.center ? ' center' : ''}">${r.icon ? `<i class="m-icon">${r.icon}</i>` : ''}<span>${r.t}${r.sub ? `<small>${r.sub}</small>` : ''}</span>${
+  const row = r => `<div class="m-row${r.sel ? ' sel' : ''}${r.green ? ' green' : ''}${r.center ? ' center' : ''}${r.head ? ' head' : ''}${r.btn ? ' btn' : ''}${r.plain ? ' plain' : ''}">${r.more ? '<i class="m-more">‹</i>' : ''}${r.icon ? `<i class="m-icon">${r.icon}</i>` : ''}<span>${r.t}${r.sub ? `<small>${r.sub}</small>` : ''}</span>${
     'toggle' in r ? `<i class="m-toggle${r.toggle ? ' on' : ''}"></i>` : ''}</div>`;
 
   const face = (s, id) => s.watchface
@@ -171,7 +217,7 @@ window.MenuSim = (() => {
     const ltr = model.build && ml !== 'he';
     box.innerHTML = `<h4>${en ? 'Simulation: how it looks on the watch' : 'הדמיה: כך זה נראה בשעון'}</h4>
       <p class="sim-note">${en ? model.noteEn : model.note}</p>
-      <div class="sim-watch" dir="ltr">${window.WatchArt.body(id)}<div class="m-screen ${model.cls || ''}${ltr ? ' m-ltr' : ''}" dir="${ltr ? 'ltr' : 'rtl'}" aria-hidden="true"></div><b class="m-key" aria-hidden="true">MENU</b></div>
+      <div class="sim-watch${model.key ? ` ${model.key}` : ''}" dir="ltr">${window.WatchArt.body(id)}<div class="m-screen ${model.cls || ''}${ltr ? ' m-ltr' : ''}" dir="${ltr ? 'ltr' : 'rtl'}" aria-hidden="true"></div><b class="m-key" aria-hidden="true">${model.key ? (en ? 'Top' : 'עליון') : 'MENU'}</b></div>
       <div class="sim-text" aria-live="polite"><p class="sim-say"></p></div>
       <div class="sim-nav"><button type="button" data-d="-1">${en ? 'Back' : 'הקודם'}</button><span></span><button type="button" data-d="1">${en ? 'Next' : 'הבא'}</button></div>`;
     const q = s => box.querySelector(s);

@@ -164,6 +164,29 @@ ol.steps h4,.result h4{font-family:'Suez One',serif;font-weight:400;font-size:1.
 .m-f8.m-ltr{text-align:left;font-family:Roboto,Assistant,sans-serif}
 .m-f8.m-ltr .m-row{padding:1cqw 7cqw 1cqw 12cqw}
 .m-f8.m-ltr .m-row.sel{background:linear-gradient(to right,#1d5560,#12363d 60%,#0000)}
+.key-top .m-key{left:auto;right:-6px;top:calc(31% - 13px)}
+.key-square .m-key{top:calc(37% - 13px)}
+/* Venu 4 / X1: שורות בצורת כפתורים מעוגלים, כמו במסך המגע */
+.m-venu{left:14.75%;top:19.35%;width:70.5%;font-weight:600}
+.m-venu .m-title{height:24%;padding-top:11cqw;font-size:6cqw;background:none}
+.m-venu .m-title+.m-list{top:18%}
+.m-venu .m-list{gap:2.4cqw;padding-inline:9cqw}
+.m-venu .m-row{min-height:16cqw;padding:1cqw 6cqw;border-radius:9cqw;background:#141c4f;font-size:6.6cqw}
+.m-venu .m-row small{font-size:5.2cqw;color:#c6cbe6}
+.m-venu .m-row.sel{background:#2b45b8;margin:0;box-shadow:0 0 0 .9cqw #8fb0ff}
+.m-venu .m-row.sel::after{display:none}
+.m-venu .m-row.head{background:none;min-height:9cqw;justify-content:center;font-size:5.4cqw;text-decoration:underline;text-underline-offset:1.4cqw}
+.m-venu .m-row.head span,.m-venu .m-row.btn span,.m-venu .m-row.plain span,.m-venu .m-row.center span{margin:0}
+.m-venu .m-row.btn{justify-content:center;margin-inline:12cqw;min-height:13cqw;background:#2a3577}
+.m-venu .m-row.btn.sel{background:#2b45b8}
+.m-venu .m-row.plain{background:none;justify-content:center;min-height:10cqw}
+.m-venu .m-row.center{justify-content:center;margin-inline:22cqw;font-size:10cqw}
+.m-venu .m-more{font-style:normal;order:9;font-size:8cqw}
+.m-venu .m-toggle{width:12cqw;height:6cqw}
+.m-venu .m-toggle::after{left:auto;right:1cqw;top:1cqw;bottom:auto}
+.m-square{left:16%;top:20.4%;width:68%;border-radius:16%}
+.m-square .m-title{padding-top:7cqw}
+.m-square .m-title+.m-list{top:14%}
 .sim-say{min-height:3.4em;max-width:36ch;margin-inline:auto;font-weight:600}
 .sim-nav{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}
 .sim-nav span{color:var(--muted);font-size:1rem;min-width:6.5em}

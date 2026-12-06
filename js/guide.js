@@ -10,8 +10,11 @@ const SERIES = [
   {id:'fenix', name:'fēnix 7 / epix', screens:['amoled','mip'],
    models:{amoled:'epix, epix Pro, fēnix E, ודגמי AMOLED בסדרות MARQ, tactix ו־quatix', mip:'fēnix 7, fēnix 7 Pro, Enduro, ודגמי Solar בסדרות tactix ו־quatix'},
    en:{amoled:'epix, epix Pro, fēnix E, and AMOLED MARQ, tactix and quatix models', mip:'fēnix 7, fēnix 7 Pro, Enduro, and Solar tactix and quatix models'}},
-  {id:'venunew', name:'Venu 4 / X1 / vívoactive 6', screens:['amoled'], touch:true, fewButtons:true,
-   models:{amoled:'Venu 4, Venu X1, vívoactive 6'}},
+  {id:'venunew', name:'Venu 4 / vívoactive 6', screens:['amoled'], touch:true,
+   models:{amoled:'Venu 4, vívoactive 6'}},
+  /* מרובע, אבל מבנה התפריטים כמו ב־Venu 4 */
+  {id:'x1', like:'venunew', name:'Venu X1', screens:['amoled'], touch:true,
+   models:{amoled:'Venu X1'}},
   {id:'venu', name:'Venu 3 / vívoactive 5', screens:['amoled','mip'], touch:true, fewButtons:true,
    models:{amoled:'Venu, Venu 2, Venu 3, Venu 3S, Venu Sq 2, vívoactive 5', mip:'vívoactive 4, vívoactive 4S'}},
   {id:'frmip', name:'Forerunner MIP', screens:['mip'],
@@ -39,7 +42,7 @@ const trail = names => `<bdi dir="${lang === 'he' ? 'rtl' : 'ltr'}">${names.map(
 /* מה שונה בין הקבוצות: נתיבי התפריטים לפי מדריכי Garmin */
 function stepsFor(s, screen){
   const amoled = screen === 'amoled';
-  const id = s.id;
+  const id = s.like || s.id;
   const instAmoled = id === 'instinct' && amoled;
   const steps = [];
 
@@ -73,10 +76,11 @@ function stepsFor(s, screen){
       p:[...during, aod, 'On']});
   }
   steps.push({t:L('מכבים הדלקת תאורה בתנועת יד', 'Turn off the wrist-gesture light'),
-    d: amoled ? L('באותו אזור הגדרות של התצוגה.', 'In the same display settings.')
+    d: id === 'venunew' ? L('ההגדרה לא מופיעה ברשימה, ולכן מוסיפים אותה: בתחתית מצב הפעילות לוחצים על "הוספה".', 'It is not in the list, so add it: at the bottom of the Activity focus mode tap Add.')
+      : amoled ? L('באותו אזור הגדרות של התצוגה.', 'In the same display settings.')
       : id === 'new' ? L('ב־fēnix 8 Solar השם הוא "מחוות השכמה או תאורה אחורית במחווה".', 'On fēnix 8 Solar the item also mentions the gesture backlight.')
       : opener,
-    p:[...during, gesture, 'Off']});
+    p: id === 'venunew' ? ['Settings','Focus Modes','Activity','Add','Display & Brightness',gesture,'Off'] : [...during, gesture, 'Off']});
 
   /* רטט מערכת / חוש המישוש: במסך מגע נוגעים בטעות, והרטט מפעיל מסך */
   const vibTitle = L('מכבים את רטט המערכת', 'Turn off system vibration');
@@ -151,7 +155,7 @@ function stepsFor(s, screen){
 
 function notesFor(s, screen){
   const n = [];
-  const id = s.id;
+  const id = s.like || s.id;
   if (id === 'instinct' && screen === 'mip') n.push(L('ב־Instinct Crossover המחוגים הפיזיים עלולים להסתיר את התצוגה. חשוב לבדוק לפני רכישה.', 'On Instinct Crossover the physical hands may hide the display. Check before buying.'));
   if (['instinct','venu','venunew','frmip'].includes(id)) n.push(L('בדגמים בעלי זיכרון מוגבל ניתן לבחור בין ירושלים, תל אביב וחיפה בלבד.', 'On models with limited memory you can choose only Jerusalem, Tel Aviv or Haifa.'));
   if (screen === 'mip') n.push(L('במסך MIP התאורה נשארת חלשה וקבועה.', 'On MIP screens the backlight stays low and constant.'));
@@ -200,7 +204,7 @@ function render(){
   const weekly = all.filter(x => x.weekly).map(x => `<div class="weekly"><h4>${x.t}</h4><p>${x.d}</p>${path(x.p)}</div>`).join('');
   const steps = all.filter(x => !x.weekly).map(x => `<li><div><h4>${x.t}</h4><p>${x.d}</p>${x.p ? path(x.p) : ''}${
     (x.alt || []).map(([model, p]) => `<p class="model">${model}</p>${path(p)}`).join('')}</div></li>`).join('');
-  const simId = screen === 'amoled' ? {new:'fenix8', fr:'fr965', instinct:'instinct'}[series.id] : null;
+  const simId = screen === 'amoled' ? {new:'fenix8', fr:'fr965', instinct:'instinct', venunew:'venu4', x1:'x1'}[series.id] : null;
   /* ל־fēnix 8 יש מסכים גם באנגלית; לשאר רק בעברית */
   const sim = lang === 'he' || simId === 'fenix8' ? simId : null;
   el('result').innerHTML =
