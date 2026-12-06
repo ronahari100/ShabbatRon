@@ -49,7 +49,7 @@ function stepsFor(s, screen){
   const hotKeys = ['Hot Keys','הגדר מקשים'];
   const MENU_KEY = L('לחיצה ארוכה על MENU (הכפתור האמצעי בצד שמאל).', 'Long press MENU (middle left button).');
   const opener = {
-    venunew: L('לוחצים על הכפתור העליון ובוחרים "הגדרות".', 'Press the top button and choose Settings.'),
+    venunew: L('לוחצים על הכפתור הימני העליון, גוללים במסך הפקדים עד סמל ההגדרות ⚙ ונוגעים בו.', 'Press the top right button, scroll the controls screen down to the settings icon ⚙ and tap it.'),
     venu: L('לחיצה ארוכה על כפתור התפריט (ברוב הדגמים התחתון), ואז "הגדרות".', 'Long press the menu button (the lower one on most models), then Settings.'),
     other: L('פותחים את הגדרות השעון, ברוב הדגמים בלחיצה ארוכה על הכפתור האמצעי בצד שמאל.', 'Open the watch settings, on most models by long pressing the middle left button.')
   }[id] || MENU_KEY;

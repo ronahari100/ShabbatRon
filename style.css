@@ -184,6 +184,11 @@ ol.steps h4,.result h4{font-family:'Suez One',serif;font-weight:400;font-size:1.
 .m-venu .m-more{font-style:normal;order:9;font-size:8cqw}
 .m-venu .m-toggle{width:12cqw;height:6cqw}
 .m-venu .m-toggle::after{left:auto;right:1cqw;top:1cqw;bottom:auto}
+.m-grid{position:absolute;inset:12% 14% 14%;display:grid;grid-template-columns:1fr 1fr;gap:3.5cqw 4cqw;align-content:center}
+.m-grid i{font-style:normal;display:grid;place-items:center;height:15cqw;border-radius:8cqw;background:linear-gradient(#26408f,#15245a);font-size:8cqw;color:#fff}
+.m-grid .g0{color:#ff5a6e}.m-grid .g2{color:#4aa3ff}.m-grid .g3{color:#f2c230}.m-grid .g4{color:#4aa3ff}.m-grid .g5{color:#7ee08a}
+.m-square .m-grid{inset:8% 12% 26%}
+.m-batt{position:absolute;left:0;right:0;bottom:11%;text-align:center;font-size:5.4cqw;direction:ltr}
 .m-square{left:16%;top:20.4%;width:68%;border-radius:16%}
 .m-square .m-title{padding-top:7cqw}
 .m-square .m-title+.m-list{top:14%}

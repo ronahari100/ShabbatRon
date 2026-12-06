@@ -119,20 +119,29 @@ window.MenuSim = (() => {
   }
 
   /* Venu 4 / vívoactive 6 ו־Venu X1: מסך מגע, לפי סרטונים מ־Venu 4. אותם מסכים, צורה שונה */
-  function venu(ml, en){
+  function venu(ml, en, square){
     const L = (he, eng) => en ? eng : he;
     const q = name => `"<bdi>${name}</bdi>"`;
     const once = L(ONCE, 'One-time'), weekly = L(WEEKLY, 'Before every Shabbat');
-    const open = L('במסך השעון לוחצים על הכפתור העליון.', 'On the watch face press the top button.');
-    const gearScreen = {say:L('נוגעים ב־⚙ כדי לפתוח את "הגדרות".', 'Tap ⚙ to open "הגדרות" (Settings).'),
-      rows:[{t:'א׳ 6 · 10:20', plain:true}, {t:'עריכה'}, {t:'⚙', center:true, sel:true}]};
-    const setList = sel => ({title:'הגדרות', rows:[{t:'קישוריות', icon:'⌚'}, {t:'מצבי מיקוד', icon:'◎', sel:sel === 'focus'}, {t:'בריאות ורווחה', icon:'♥', sel:sel === 'health'}]});
+    const open = L('במסך השעון לוחצים על הכפתור הימני העליון.', 'On the watch face press the top right button.');
+    /* מסך הפקדים שנפתח בלחיצה על הכפתור, ואחריו גלילה עד סמל ההגדרות */
+    const controls = {say:L('נפתח מסך הפקדים. גוללים למטה עד סמל ההגדרות ⚙.', 'The controls screen opens. Scroll down to the settings icon ⚙.'),
+      grid:square ? ['✈','✷','☎','⏰','♫','⏻'] : ['✈','✷','☎','⏰','♫','⚑'], battery:square};
+    const gearScreen = {say:L('נוגעים בסמל ההגדרות ⚙. נפתח תפריט "הגדרות".', 'Tap the settings icon ⚙. The Settings menu opens.'),
+      rows:[{t:'עריכה', btn:true}, {t:'⚙', center:true, sel:true}, {t:'✷', center:true}]};
+    const settingsTop = {say:L('זה תפריט "הגדרות". גוללים למטה.', 'This is the Settings menu. Scroll down.'), title:'הגדרות',
+      rows:[{t:'הודעות והתראות', icon:'🔔'}, {t:'צליל ורטט', icon:'◉'}, {t:'תצוגה ובהירות', icon:'☀'}]};
+    const setList = sel => sel === 'focus'
+      ? {rows:[{t:'תצוגה ובהירות', icon:'☀'}, {t:'קישוריות', icon:'⌚'}, {t:'מצבי מיקוד', icon:'◎', sel:true}]}
+      : {rows:[{t:'פעילויות', icon:'🏃'}, {t:'בריאות ורווחה', icon:'♥', sel:true}, {t:'מפה וניווט', icon:'◪'}]};
     const focus = {title:'מצבי מיקוד', rows:[{t:'שינה', icon:'☾'}, {t:'מיקוד הפעילות', head:true}, {t:'פעילות', icon:'🏃', sel:true}]};
     const add = sel => ({title:'הוספה', rows:[{t:'הודעות והתראות', more:true}, {t:'צליל ורטט', more:true, sel:sel === 'sound'}, {t:'תצוגה ובהירות', more:true, sel:sel === 'display'}]});
     const choice = (title, sel) => ({title, rows:[{t:'כבוי', sel:sel === 'off'}, {t:'מופעל', sel:sel === 'on'}]});
     const intro = [
       {say:open, watchface:true},
+      controls,
       gearScreen,
+      settingsTop,
       {say:L('גוללים ובוחרים "מצבי מיקוד".', 'Scroll and choose "מצבי מיקוד" (Focus Modes).'), ...setList('focus')},
       {say:L('תחת "מיקוד הפעילות" בוחרים "פעילות".', 'Under "מיקוד הפעילות" choose "פעילות" (Activity).'), ...focus}
     ];
@@ -153,6 +162,7 @@ window.MenuSim = (() => {
        rows:[{t:'צלילי לחצנים', icon:'◉'}, {t:'רטט מערכת', sel:true}]},
       {part:once, say:L('בוחרים "כבוי".', 'Choose "כבוי" (Off).'), ...choice('רטט מערכת', 'off')},
       {part:weekly, say:open, watchface:true},
+      {part:weekly, ...controls},
       {part:weekly, ...gearScreen},
       {part:weekly, say:L('גוללים ובוחרים "בריאות ורווחה".', 'Scroll and choose "בריאות ורווחה" (Health & Wellness).'), ...setList('health')},
       {part:weekly, say:L('בוחרים "צמיד חיישן דופק".', 'Choose "צמיד חיישן דופק" (Wrist Heart Rate).'), title:'בריאות ורווחה',
@@ -165,8 +175,8 @@ window.MenuSim = (() => {
   const MODELS = {
     fenix8:{build:fenix8, note:'לפי התפריטים של fēnix 8.', noteEn:'Based on the fēnix 8 menus.', cls:'m-f8'},
     fr965:{screens:FR965, note:'לפי תפריטים בעברית של Forerunner 965.', noteEn:'Based on the Hebrew menus of a Forerunner 965.'},
-    venu4:{build:venu, note:'לפי תפריטים בעברית של Venu 4.', noteEn:'Based on the Hebrew menus of a Venu 4.', cls:'m-venu', key:'key-top'},
-    x1:{build:venu, note:'לפי תפריטים בעברית של Venu 4. ב־Venu X1 התפריטים זהים, והמסך מרובע.', noteEn:'Based on the Hebrew menus of a Venu 4. Venu X1 has the same menus on a square screen.', cls:'m-venu m-square', key:'key-top key-square'},
+    venu4:{build:(ml, en) => venu(ml, en, false), note:'לפי תפריטים בעברית של Venu 4.', noteEn:'Based on the Hebrew menus of a Venu 4.', cls:'m-venu', key:'key-top'},
+    x1:{build:(ml, en) => venu(ml, en, true), note:'לפי תפריטים בעברית של Venu 4. ב־Venu X1 התפריטים זהים, והמסך מרובע.', noteEn:'Based on the Hebrew menus of a Venu 4. Venu X1 has the same menus on a square screen.', cls:'m-venu m-square', key:'key-top key-square'},
     instinct:{screens:INSTINCT, note:'לפי תפריטים בעברית של Instinct AMOLED Tactical.', noteEn:'Based on the Hebrew menus of an Instinct AMOLED Tactical.', cls:'m-inst'}
   };
 
@@ -175,6 +185,8 @@ window.MenuSim = (() => {
 
   const face = (s, id) => s.watchface
     ? window.WatchArt.face(id)
+    : s.grid
+    ? `<div class="m-grid">${s.grid.map((g, i) => `<i class="g${i}">${g}</i>`).join('')}</div>${s.battery ? '<div class="m-batt">77% ▮ · פקדים</div>' : ''}`
     : s.brightness
     ? '<div class="m-bright"><b>+</b><span>☀</span><b>−</b></div>'
     : `${s.title ? `<div class="m-title">${s.title}</div>` : ''}${s.badge ? `<i class="m-badge">${s.badge}</i>` : ''}<div class="m-list">${s.rows.map(row).join('')}</div>`;
