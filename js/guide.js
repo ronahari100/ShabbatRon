@@ -30,7 +30,7 @@ const MENU_HE = {'Watch Sensors':'חיישני שעון','Shortcut':'קיצור 
   'Brightness':'בהירות','Max':'מקסימום','Focus Modes':'מצבי מיקוד','Activities':'פעילויות','Backlight / Display':'תאורה אחורית / תצוגה',
   'Backlight or Display':'תאורה אחורית או תצוגה','Gesture':'מחווה','Off':'כבוי','Health & Wellness':'בריאות ורווחה',
   'Wrist Heart Rate':'צמיד חיישן דופק','Touch Lock':'נעילת מגע','Touch During Activity':'מגע בזמן פעילות',
-  'Passcode':'סיסמה','Wallet Only':'ארנק בלבד','Backlight':'תאורה אחורית','Always':'מופעל תמיד'};
+  'Passcode':'סיסמה','Wallet Only':'ארנק בלבד','Backlight':'תאורה אחורית','Always':'מופעל תמיד','Sound & Vibe':'צליל ורטט','Add':'הוספה','System Vibration':'רטט מערכת','Haptics':'חוש המישוש'};
 const menu = name => Array.isArray(name) ? name[lang === 'he' ? 1 : 0] : lang === 'he' ? (MENU_HE[name] || name) : name;
 /* שם תפריט בתוך משפט */
 const term = (name, he) => `<bdi>${lang === 'he' ? (he || menu(name)) : name}</bdi>`;
@@ -71,16 +71,23 @@ function stepsFor(s, screen){
   if (amoled) {
     steps.push({t:L('משאירים את המסך דולק בזמן פעילות', 'Keep the screen on during activity'), d:L('בלי זה המסך ייכבה באמצע השבת. ', 'Without this the screen turns off during Shabbat. ') + opener,
       p:[...during, aod, 'On']});
-    steps.push({t:L('בהירות הפעילות למקסימום', 'Set activity brightness to maximum'),
-      d: L('מעלים את הבהירות עד הסוף. האפליקציה מעמעמת בעצמה לפי השעה.', 'Turn brightness all the way up. The app dims by itself according to the time.')
-        + (id === 'venu' ? L(' ב־Venu 3 הבהירות נמצאת במסך "תצוגה" עצמו.', ' On Venu 3 brightness sits on the Display screen itself.') : ''),
-      p: id === 'venu' ? ['Settings','System','Display','Brightness'] : [...during, 'Brightness']});
   }
   steps.push({t:L('מכבים הדלקת תאורה בתנועת יד', 'Turn off the wrist-gesture light'),
     d: amoled ? L('באותו אזור הגדרות של התצוגה.', 'In the same display settings.')
       : id === 'new' ? L('ב־fēnix 8 Solar השם הוא "מחוות השכמה או תאורה אחורית במחווה".', 'On fēnix 8 Solar the item also mentions the gesture backlight.')
       : opener,
     p:[...during, gesture, 'Off']});
+
+  /* רטט מערכת / חוש המישוש: במסך מגע נוגעים בטעות, והרטט מפעיל מסך */
+  const vibTitle = L('מכבים את רטט המערכת', 'Turn off system vibration');
+  if (amoled && ['new','venunew','venu'].includes(id)) steps.push({t:vibTitle,
+    d:L('מומלץ בשעון עם מסך מגע. ההגדרה נמצאת בתוך מצב המיקוד של פעילות.', 'Recommended on touchscreen watches. The setting is inside the Activity focus mode.'),
+    p:[id === 'new' ? 'Watch Settings' : 'Settings','Focus Modes','Activity','Add','Sound & Vibe','System Vibration','Off']});
+  else if (id === 'fr' || amoled && id === 'fenix') steps.push({t:L('מכבים את חוש המישוש (רטט)', 'Turn off haptics (vibration)'),
+    d:L('מומלץ בשעון עם מסך מגע.', 'Recommended on touchscreen watches.'),
+    p:['System','Sound & Vibe','Haptics','Off']});
+  else if (id === 'other' && amoled) steps.push({t:vibTitle,
+    d:L('בדגמים עם מסך מגע מומלץ לכבות את הרטט של המערכת, אם האפשרות מופיעה (בדרך כלל תחת "צליל ורטט").', 'On touchscreen models it is recommended to turn off system vibration, if shown (usually under Sound & Vibe).')});
 
   const hrPath = {
     new: ['Watch Settings','Health & Wellness','Wrist Heart Rate'],

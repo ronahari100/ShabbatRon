@@ -17,11 +17,12 @@ window.MenuSim = (() => {
      rows:[{t:'גופנים גדולים', sub:'כבוי', toggle:false}, {t:'בזמן פעילות', sel:true}, {t:'שימוש כללי'}]},
     {part:ONCE, say:'מוודאים ש"תצוגה שמופ\' תמיד" מופעלת (המתג ירוק).', title:'בזמן פעילות',
      rows:during.map((r, i) => ({...r, sel:i === 0}))},
-    {part:ONCE, say:'באותו מסך בוחרים "בהירות".', title:'בזמן פעילות',
-     rows:during.map((r, i) => ({...r, sel:i === 1}))},
-    {part:ONCE, say:'לוחצים על + עד שהבהירות במקסימום, וחוזרים אחורה.', brightness:true},
     {part:ONCE, say:'גוללים ל"מחווה" ומוודאים שהיא כבויה.',
      rows:[{t:'החלפה לירוק'}, {t:'מחווה', sub:'כבוי', toggle:false, sel:true}, {t:'זמן קצוב', sub:'8 שניות'}]},
+    {part:ONCE, say:'חוזרים ל"מערכת" ובוחרים "צליל ורטט".', title:'מערכת',
+     rows:[{t:'צליל ורטט', sel:true}, {t:'תצוגה'}]},
+    {part:ONCE, say:'מכבים את "חוש המישוש".', title:'צליל ורטט',
+     rows:[{t:'חוש המישוש', sub:'כבוי', toggle:false, sel:true}, {t:'צלילי התראה', sub:'כבוי'}]},
     {part:WEEKLY, say:`במסך השעון: ${MENU}.`, watchface:true},
     {part:WEEKLY, say:'בוחרים "בריאות ורווחה".',
      rows:[{t:'בטיחות ומעקב', icon:'✱'}, {t:'בריאות ורווחה', icon:'♥', sel:true}, {t:'מפה', icon:'◪'}]},
@@ -45,8 +46,6 @@ window.MenuSim = (() => {
      rows:[{t:'גופנים גדולים', sub:'כבוי'}, {t:'בזמן פעילות', sel:true}, {t:'שימוש כללי'}]},
     {part:ONCE, say:'מוודאים ש"תצוגה שמופעלת תמיד" במצב "מופעל".', badge:'⚙', title:'בזמן פעילות',
      rows:[{...aod, sel:true}, {t:'בהירות'}]},
-    {part:ONCE, say:'באותו מסך בוחרים "בהירות".', badge:'⚙', rows:[aod, {t:'בהירות', sel:true}, {t:'החלפה לאדום'}]},
-    {part:ONCE, say:'לוחצים על + עד שהבהירות במקסימום, וחוזרים אחורה.', brightness:true},
     {part:ONCE, say:'גוללים ל"מחוות פרק כף היד" ומוודאים שהיא כבויה.', badge:'⚙',
      rows:[{t:'התראות', sub:'מופעל'}, {t:'מחוות פרק כף היד', sub:'כבוי', toggle:false, sel:true}, {t:'זמן קצוב', sub:'8 שניות'}]},
     {part:ONCE, say:'חוזרים ל"מערכת", גוללים ובוחרים "סיסמה".', badge:'⚙',
@@ -77,6 +76,7 @@ window.MenuSim = (() => {
     const bright = n('בהירות', 'Brightness'), aod = n('תצוגה שמופעלת תמיד', 'Always On Display'), gesture = n('מחוות השכמה', 'Gesture');
     const health = n('בריאות ורווחה', 'Health & Wellness'), whr = n('צמיד חיישן דופק', 'Wrist Heart Rate'), status = n('סטטוס', 'Status');
     const off = n('כבוי', 'Off'), on = n('מופעל', 'On'), auto = n('אוטומטי', 'Auto'), none = n('ללא', 'None');
+    const sound = n('צליל ורטט', 'Sound & Vibe'), sysVib = n('רטט מערכת', 'System Vibration');
     const hold = n('לחיצה ארוכה על START', 'Hold START');
     const menuList = {rows:[{t:n('היסטוריה', 'History')}, {t:settings, icon:'⚙', sel:true}]};
     const lit = (value, sel) => [{t:bright, sel:sel === 0}, {t:aod, sub:value, sel:sel === 1}];
@@ -92,10 +92,12 @@ window.MenuSim = (() => {
       {part:once, say:L(`בוחרים ${q(display)}.`, `Choose ${q(display)}.`), title:activity,
        rows:[{t:n('צליל ורטט', 'Sound & Vibe')}, {t:display, sel:true}]},
       {part:once, say:L(`מוודאים ש${q(aod)} מופעלת.`, `Make sure ${q(aod)} is on.`), title:display, rows:lit(on, 1)},
-      {part:once, say:L(`באותו מסך בוחרים ${q(bright)}.`, `On the same screen choose ${q(bright)}.`), title:display, rows:lit(on, 0)},
-      {part:once, say:L('לוחצים על + עד שהבהירות במקסימום, וחוזרים אחורה.', 'Press + until brightness is at maximum, then go back.'), brightness:true},
       {part:once, say:L(`גוללים ל${q(gesture)} ומוודאים שהיא כבויה.`, `Scroll to ${q(gesture)} and make sure it is off.`),
        rows:[{t:n('שינוי צבע', 'Red Shift'), sub:off}, {t:gesture, sub:off, sel:true}, {t:n('זמן קצוב', 'Timeout')}]},
+      {part:once, say:L(`חוזרים לרשימת ${q(activity)} ובוחרים ${q(sound)}.`, `Go back to the ${q(activity)} list and choose ${q(sound)}.`), title:activity,
+       rows:[{t:sound, sel:true}, {t:display}]},
+      {part:once, say:L(`מכבים את ${q(sysVib)}.`, `Turn off ${q(sysVib)}.`), title:sound,
+       rows:[{t:n('התראות יעד', 'Target Alerts'), sub:off}, {t:sysVib, sub:off, sel:true}]},
       {part:once, say:L(`חוזרים ל${q(settings)}, גוללים לסוף ובוחרים ${q(system)}.`, `Go back to ${q(settings)}, scroll to the end and choose ${q(system)}.`),
        rows:[{t:n('פרופיל משתמש', 'User Profile'), icon:'☺'}, {t:n('ניהול החשמל', 'Power Manager'), icon:'▮'}, {t:system, icon:'⚙', sel:true}]},
       {part:once, say:L(`בוחרים ${q(shortcuts)}.`, `Choose ${q(shortcuts)}.`), title:system,
@@ -136,8 +138,8 @@ window.MenuSim = (() => {
     'בוחרים "תצוגה".':'Choose "תצוגה" (Display).',
     'בוחרים "בזמן פעילות".':'Choose "בזמן פעילות" (During Activity).',
     'מוודאים ש"תצוגה שמופ\' תמיד" מופעלת (המתג ירוק).':'Make sure Always On Display is on (green switch).',
-    'באותו מסך בוחרים "בהירות".':'On the same screen choose "בהירות" (Brightness).',
-    'לוחצים על + עד שהבהירות במקסימום, וחוזרים אחורה.':'Press + until brightness is at maximum, then go back.',
+    'חוזרים ל"מערכת" ובוחרים "צליל ורטט".':'Go back to "מערכת" (System) and choose "צליל ורטט" (Sound & Vibe).',
+    'מכבים את "חוש המישוש".':'Turn off "חוש המישוש" (Haptics).',
     'גוללים ל"מחווה" ומוודאים שהיא כבויה.':'Scroll to "מחווה" (Gesture) and make sure it is off.',
     'בוחרים "בריאות ורווחה".':'Choose "בריאות ורווחה" (Health & Wellness).',
     'בוחרים "צמיד חיישן דופק".':'Choose "צמיד חיישן דופק" (Wrist Heart Rate).',
