@@ -107,7 +107,7 @@ function stepsFor(s, screen){
     : opener;
   const hrExtra = id === 'other' ? L(` בחלק מהדגמים זה תחת ${term('Sensors & Accessories')}.`, ` On some models it is under ${term('Sensors & Accessories')}.`) : '';
   steps.push({weekly:true, t:L('מכבים את חיישן הדופק', 'Turn off the heart-rate sensor'),
-    d: hrOpen + ' ' + L('משנים את "סטטוס" ל"כבוי". כמנגנון בטיחות, האפליקציה לא תינעל כל עוד חיישן הדופק פעיל ותציג התראה.', 'Set Status to Off. As a safety mechanism, the app will not lock while the heart-rate sensor is on, and shows a warning.') + hrExtra,
+    d: hrOpen + ' ' + L('משנים את "סטטוס" ל"כבוי". כמנגנון בטיחות, האפליקציה לא תפעל כל עוד חיישן הדופק פעיל ותוצג התראה על המסך.', 'Set Status to Off. As a safety mechanism, the app will not run while the heart-rate sensor is on, and a warning is shown on the screen.') + hrExtra,
     p:[...hrPath, 'Status', 'Off']});
 
   /* מגע */
