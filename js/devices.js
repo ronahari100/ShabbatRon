@@ -8,7 +8,11 @@
     rows: [...card.querySelectorAll('ul')].map(ul => ({ul, items: [...ul.children].map(li => ({li, key: norm(li.textContent)}))})),
     count: card.querySelector('small')
   }));
-  const total = grid.querySelectorAll('li').length;
+  /* בטלפון הסדרות סגורות, כדי שהרשימה תהיה קצרה; במחשב פתוחות */
+  const narrow = matchMedia('(max-width: 700px)');
+  const reset = () => cards.forEach(c => { c.card.open = !narrow.matches; });
+  reset();
+  narrow.addEventListener('change', () => { if (!input.value) reset(); });
 
   function filter(){
     const q = norm(input.value);
@@ -22,11 +26,13 @@
         inCard += inRow;
       });
       c.card.hidden = !inCard;
+      if (q) c.card.open = inCard > 0;
       c.count.textContent = inCard;
       shown += inCard;
     });
     none.hidden = shown > 0;
-    status.textContent = q ? L(`נמצאו ${shown} דגמים`, `${shown} models found`) : '';
+    if (!q) reset();
+    status.textContent = q && shown ? (shown === 1 ? L('נמצא דגם אחד', '1 model found') : L(`נמצאו ${shown} דגמים`, `${shown} models found`)) : '';
   }
   input.addEventListener('input', filter);
   onLang.push(() => { input.placeholder = L('fēnix 8, Venu 3, Forerunner 265…', 'fēnix 8, Venu 3, Forerunner 265…'); filter(); });

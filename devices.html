@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;700&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@700&family=Suez+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612071001">
+<link rel="stylesheet" href="style.css?v=202612071004">
 </head>
 <body data-en-title="ShabbatRon: supported devices">
 <a class="skip" href="#main" data-en="Skip to content">דילוג לתוכן</a>
@@ -37,69 +37,64 @@
   <div class="wrap">
     <a class="back" href="index.html" data-en="Back to the main page">חזרה לדף הראשי</a>
     <h1 data-en="Supported devices">דגמים נתמכים</h1>
-    <p class="lead" data-en="Find your watch in the list. Not sure which setup applies? The watch setup guide asks for your series and screen type.">מחפשים את השעון שלכם ברשימה. לא בטוחים איזו הכנה מתאימה? מדריך הכנת השעון שואל על הסדרה וסוג המסך.</p>
+    <p class="lead" data-en="126 models in 9 series. Search for your watch, or open its series.">126 דגמים ב־9 סדרות. מחפשים את השעון, או פותחים את הסדרה שלו.</p>
     <div class="dev-search">
       <label for="dev-q" data-en="Search your watch">חיפוש שעון</label>
       <input id="dev-q" type="search" inputmode="search" autocomplete="off" dir="ltr" placeholder="fēnix 8, Venu 3, Forerunner 265…" enterkeyhint="search">
-      <p class="sr" id="dev-status" role="status"></p>
+      <p class="dev-status" id="dev-status" role="status"></p>
     </div>
     <div class="dev-grid" id="dev-grid">
-        <section class="dev-card" aria-labelledby="dev-fnix">
-          <h3 id="dev-fnix"><span dir="ltr">fēnix</span><small>29</small></h3>
+        <details class="dev-card" open><summary id="dev-fnix"><span dir="ltr">fēnix</span><small>29</small></summary>
           <ul><li>fēnix 9 · 43 mm</li><li>fēnix 9 · 47 / 51 mm</li><li>fēnix 9 Pro · 43 mm</li><li>fēnix 9 Pro · 47 mm</li><li>fēnix 9 Pro · 51 mm</li><li>fēnix 9 Pro Solar · 47 mm</li><li>fēnix 9 Pro Solar · 51 mm</li></ul>
           <ul><li>fēnix 8 AMOLED · 43 mm</li><li>fēnix 8 AMOLED · 47 / 51 mm</li><li>fēnix 8 Pro · 47 / 51 mm AMOLED</li><li>fēnix 8 Pro · 51 mm MicroLED</li><li>fēnix 8 Solar / Dual Power · 47 mm</li><li>fēnix 8 Solar / Dual Power · 51 mm</li></ul>
           <ul><li>fēnix E</li></ul>
           <ul><li>fēnix 7</li><li>fēnix 7 Pro</li><li>fēnix 7 Pro (No Wi-Fi)</li><li>fēnix 7S</li><li>fēnix 7S Pro</li><li>fēnix 7X</li><li>fēnix 7X Pro</li><li>fēnix 7X Pro (No Wi-Fi)</li></ul>
           <ul><li>fēnix 6 Pro / Sapphire</li><li>fēnix 6 Pro Solar</li><li>fēnix 6 Pro Dual Power</li><li>fēnix 6S Pro / Sapphire</li><li>fēnix 6S Pro Solar</li><li>fēnix 6S Pro Dual Power</li><li>fēnix 6X Pro / Sapphire / Solar</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-epix">
-          <h3 id="dev-epix"><span dir="ltr">epix</span><small>4</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-epix"><span dir="ltr">epix</span><small>4</small></summary>
           <ul><li>epix (Gen 2)</li><li>epix Pro · 42 mm</li><li>epix Pro · 47 mm</li><li>epix Pro · 51 mm</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-forerunner">
-          <h3 id="dev-forerunner"><span dir="ltr">Forerunner</span><small>22</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-forerunner"><span dir="ltr">Forerunner</span><small>22</small></summary>
           <ul><li>Forerunner 970</li><li>Forerunner 965</li><li>Forerunner 570 · 42 mm</li><li>Forerunner 570 · 47 mm</li></ul>
           <ul><li>Forerunner 265</li><li>Forerunner 265S</li><li>Forerunner 165</li><li>Forerunner 165 Music</li></ul>
           <ul><li>Forerunner 955 Dual Power</li><li>Forerunner 945</li><li>Forerunner 945 LTE</li><li>Forerunner 745</li><li>ForeAthlete 745</li><li>Forerunner 645 Music</li><li>ForeAthlete 645 Music</li></ul>
           <ul><li>Forerunner 255</li><li>Forerunner 255 Music</li><li>Forerunner 255S</li><li>Forerunner 255S Music</li><li>Forerunner 158</li><li>Forerunner 55</li><li>ForeAthlete 55</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-instinct">
-          <h3 id="dev-instinct"><span dir="ltr">Instinct</span><small>11</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-instinct"><span dir="ltr">Instinct</span><small>11</small></summary>
           <ul><li>Instinct 3 AMOLED · 45 mm</li><li>Instinct 3 AMOLED · 50 mm</li><li>Instinct 3 Solar · 45 mm</li><li>Instinct 3 Solar · 50 mm</li><li>Instinct E · 40 mm</li><li>Instinct E · 45 mm</li></ul>
           <ul><li>Instinct Crossover / Dual Power</li><li>Instinct Crossover AMOLED</li></ul>
           <ul><li>Instinct 2</li><li>Instinct 2S</li><li>Instinct 2X</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-venuvvoactive">
-          <h3 id="dev-venuvvoactive"><span dir="ltr">Venu &amp; vívoactive</span><small>19</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-venuvvoactive"><span dir="ltr">Venu &amp; vívoactive</span><small>19</small></summary>
           <ul><li>Venu 4 · 41 mm</li><li>Venu 4 · 45 mm</li><li>Venu X1</li><li>vívoactive 6</li></ul>
           <ul><li>Venu 3</li><li>Venu 3S</li><li>vívoactive 5</li></ul>
           <ul><li>Venu 2</li><li>Venu 2 Plus</li><li>Venu 2S</li><li>Venu Sq 2</li><li>Venu Sq 2 Music</li><li>Venu</li><li>vívoactive 4</li><li>vívoactive 4S / Garmin Active S</li></ul>
           <ul><li>Mercedes-Benz Venu</li><li>Mercedes-Benz Venu 2</li><li>Mercedes-Benz Venu 2S</li><li>First Avenger</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-enduro">
-          <h3 id="dev-enduro"><span dir="ltr">Enduro</span><small>2</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-enduro"><span dir="ltr">Enduro</span><small>2</small></summary>
           <ul><li>Enduro 3</li><li>Enduro 2</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-marq">
-          <h3 id="dev-marq"><span dir="ltr">MARQ</span><small>12</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-marq"><span dir="ltr">MARQ</span><small>12</small></summary>
           <ul><li>MARQ (Gen 2) / Carbon Collection</li><li>MARQ Adventurer (Gen 2)</li><li>MARQ Aviator (Gen 2)</li><li>MARQ Commander (Gen 2) Carbon Edition</li></ul>
           <ul><li>MARQ Adventurer</li><li>MARQ Athlete</li><li>MARQ Aviator</li><li>MARQ Captain</li><li>MARQ Commander</li><li>MARQ Driver</li><li>MARQ Expedition</li><li>MARQ Golfer</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-tactixquatix">
-          <h3 id="dev-tactixquatix"><span dir="ltr">tactix &amp; quatix</span><small>15</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-tactixquatix"><span dir="ltr">tactix &amp; quatix</span><small>15</small></summary>
           <ul><li>tactix 8 AMOLED · 47 / 51 mm</li><li>tactix 8 Solar · 51 mm</li><li>tactix 8 Solar Elite · 51 mm</li><li>tactix 7</li><li>tactix 7 Pro / Pro Ballistics</li><li>tactix 7 AMOLED</li><li>tactix Delta Sapphire / Solar / Ballistics</li></ul>
           <ul><li>quatix 8 AMOLED · 47 / 51 mm</li><li>quatix 8 Pro · 47 / 51 mm</li><li>quatix 7</li><li>quatix 7 Pro</li><li>quatix 7 Sapphire</li><li>quatix 7X Solar</li><li>quatix 6</li><li>quatix 6X / Solar / Dual Power</li></ul>
-        </section>
-        <section class="dev-card" aria-labelledby="dev-approachddescent">
-          <h3 id="dev-approachddescent"><span dir="ltr">Approach, D2 &amp; Descent</span><small>12</small></h3>
+        </details>
+        <details class="dev-card" open><summary id="dev-approachddescent"><span dir="ltr">Approach, D2 &amp; Descent</span><small>12</small></summary>
           <ul><li>Approach S70 · 42 mm</li><li>Approach S70 · 47 mm</li></ul>
           <ul><li>D2 Air</li><li>D2 Air X10</li><li>D2 Air X15</li><li>D2 Mach 1</li><li>D2 Mach 1 Pro</li><li>D2 Mach 2</li><li>D2 Mach 2 Pro</li></ul>
           <ul><li>Descent MK3 · 43 mm</li><li>Descent MK3i · 43 mm</li><li>Descent MK3i · 51 mm</li></ul>
-        </section>
+        </details>
     </div>
-    <p class="dev-none" id="dev-none" hidden data-en="No match here. Check the full list on Connect IQ, which is the authoritative one.">לא נמצאה התאמה. כדאי לבדוק ברשימה המלאה ב־Connect IQ, שהיא הרשימה הקובעת.</p>
+    <p class="dev-none" id="dev-none" hidden data-en="No match. Try only the model number, for example 265, or check the full list on &lt;a href=&quot;https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Connect IQ&lt;/a&gt;.">לא נמצאה התאמה. נסו לכתוב רק את מספר הדגם, למשל 265, או בדקו ברשימה המלאה ב־<a href="https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e" target="_blank" rel="noopener">Connect IQ</a>.</p>
     <p class="fine dev-note" data-en="Names are shortened; each model includes its Solar, Sapphire, Dual Power and inReach editions. The authoritative list is under &lt;a href=&quot;https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Compatible Devices on Connect IQ&lt;/a&gt;.">השמות מקוצרים, וכל דגם כולל את גרסאות Solar, Sapphire, Dual Power ו־inReach שלו. הרשימה הקובעת נמצאת תחת <a href="https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e" target="_blank" rel="noopener">Compatible Devices ב־Connect IQ</a>.</p>
-    <a class="btn btn-main" href="guide.html" data-en="Set up the watch">להכנת השעון</a>
+    <div class="dev-next">
+      <h2 data-en="Found your watch?">מצאתם את השעון?</h2>
+      <p data-en="A one-time 2-minute setup, by watch model.">הגדרה חד־פעמית של 2 דקות לפי דגם השעון.</p>
+      <a class="btn btn-main" href="guide.html" data-en="Set up the watch">להכנת השעון</a>
+    </div>
   </div>
 </section>
 </main>
@@ -112,8 +107,8 @@
   </div>
 </footer>
 
-<script src="js/common.js?v=202612071001"></script>
-<script src="js/devices.js?v=202612071001"></script>
+<script src="js/common.js?v=202612071004"></script>
+<script src="js/devices.js?v=202612071004"></script>
 <script>applyLang();</script>
 </body>
 </html>
