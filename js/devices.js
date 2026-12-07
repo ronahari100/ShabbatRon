@@ -8,11 +8,9 @@
     rows: [...card.querySelectorAll('ul')].map(ul => ({ul, items: [...ul.children].map(li => ({li, key: norm(li.textContent)}))})),
     count: card.querySelector('small')
   }));
-  /* בטלפון הסדרות סגורות, כדי שהרשימה תהיה קצרה; במחשב פתוחות */
-  const narrow = matchMedia('(max-width: 700px)');
-  const reset = () => cards.forEach(c => { c.card.open = !narrow.matches; });
+  /* כשנכנסים לדף הסדרות סגורות, כדי שהרשימה תהיה קצרה */
+  const reset = () => cards.forEach(c => { c.card.open = false; });
   reset();
-  narrow.addEventListener('change', () => { if (!input.value) reset(); });
 
   function filter(){
     const q = norm(input.value);
