@@ -8,7 +8,7 @@
 
 **[⬇ Get it on Connect IQ](https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e)**
 
-[Website](https://ronahari100.github.io/ShabbatRon/) · [Watch setup guide](https://ronahari100.github.io/ShabbatRon/guide.html) · [Questions](https://github.com/ronahari100/ShabbatRon/issues)
+[Website](https://ronahari100.github.io/ShabbatRon/) · [Watch setup guide](https://ronahari100.github.io/ShabbatRon/guide) · [Questions](https://github.com/ronahari100/ShabbatRon/issues)
 
 <img src="screenshot.png" width="760" alt="The ShabbatRon website">
 
