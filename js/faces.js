@@ -14,7 +14,7 @@
     if (screen === 'instinct') return `images/faces/instinct-${face.id}-${page}.webp`;
     return `images/faces/${screen}-${face.id}${face.colored ? '-' + state.color : ''}.webp`;
   }
-  const show = (node, src) => { if (node.getAttribute('src') !== src) node.src = src; };
+  const show = (node, src) => { if (window.LiveFace) LiveFace.set(node, src); else if (node.getAttribute('src') !== src) node.src = src; };
 
   const thumbs = FACES.map(f => {
     const b = document.createElement('button');
