@@ -1,4 +1,4 @@
-"""תמונת השיתוף השבועית (images/og-week.jpg), עם הפרשה וזמני השבת בתל אביב.
+"""תמונת השיתוף השבועית (images/og-week.jpg), עם שעון שמציג את הפרשה ואת זמני השבת בתל אביב.
 רץ כל לילה ב-GitHub Actions (.github/workflows/share-card.yml), ומשנה משהו רק כשהפרשה או הזמנים מתחלפים.
 הרצה ידנית: python scripts/share_card.py [--chrome <path>] [--date 2026-12-13]"""
 import argparse, datetime, functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time

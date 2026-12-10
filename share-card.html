@@ -11,26 +11,22 @@
 body{width:1200px;height:630px;overflow:hidden;display:flex;align-items:center;gap:60px;padding:0 70px;color:#fff;font-family:Assistant,sans-serif;
 background:radial-gradient(circle at 22% 50%,#4a1220 0,#16060b 45%,#0b0306 100%)}
 .txt{flex:1}
-h1{font:400 76px/1.15 'Suez One',serif}
-h2{font:700 34px/1.35 Assistant;margin-top:4px;color:#f3e4e7}
-#week{margin-top:30px;border:2px solid #f0c25c;border-radius:24px;padding:18px 28px;background:rgba(22,7,12,.85)}
-#parasha{font:400 60px/1.25 'Suez One',serif;color:#f0c25c}
-#times{display:flex;gap:44px;font-size:30px;font-weight:700;color:#d9c3c8}
-#times b{display:block;font-size:48px;color:#fff;font-weight:800}
-small{display:block;font-size:26px;color:#d9c3c8;margin-top:22px}
-.w{flex:none;width:470px;height:470px;border-radius:50%;border:3px solid #f0c25c;background:#000;padding:8px;box-shadow:0 0 90px rgba(178,40,60,.6)}
+.pill{display:inline-block;border:2px solid #f0c25c;color:#f0c25c;border-radius:999px;padding:6px 22px;font-size:24px;font-weight:700}
+h1{font:400 90px/1.15 'Suez One',serif;margin-top:20px}
+h2{font:700 36px/1.35 Assistant;margin-top:6px}
+p{font-size:30px;color:#f0c25c;font-weight:700;margin-top:26px;white-space:nowrap}
+small{display:block;font-size:26px;color:#d9c3c8;margin-top:14px}
+.w{flex:none;width:500px;height:500px;border-radius:50%;border:3px solid #f0c25c;background:#000;padding:8px;box-shadow:0 0 90px rgba(178,40,60,.6)}
 .w img{width:100%;height:100%;border-radius:50%;display:block;visibility:hidden}
 </style>
 </head>
 <body>
-<div class="txt">
+<!-- הפרשה וזמני השבת מופיעים בתוך מסך השעון -->
+<div class="txt"><span class="pill"><bdi dir="ltr">GARMIN CONNECT IQ</bdi></span>
   <h1><bdi dir="ltr">ShabbatRon</bdi></h1>
   <h2>שעון הגרמין נשאר על היד גם בשבת</h2>
-  <div id="week">
-    <div id="parasha"></div>
-    <div id="times"><div>כניסת שבת<b id="in" dir="ltr"></b></div><div>צאת שבת<b id="out" dir="ltr"></b></div></div>
-  </div>
-  <small><span id="city">הזמנים לפי תל אביב · </span><bdi dir="ltr">shabbatron.com</bdi></small>
+  <p>תצוגה תמידית • נעילה מלאה • <bdi dir="ltr">120+</bdi> דגמים</p>
+  <small><bdi dir="ltr">shabbatron.com</bdi> · 14 ימי ניסיון חינם</small>
 </div>
 <div class="w"><img id="face" alt=""></div>
 <script src="js/live-face.js"></script>
@@ -44,16 +40,6 @@ small{display:block;font-size:26px;color:#d9c3c8;margin-top:22px}
   LiveFace.clock = () => now;
   face.onload = () => { if (face.src.startsWith('data:')) face.style.visibility = 'visible'; };
   LiveFace.set(face, 'images/faces/amoled-line-2.webp');
-  const fill = () => {
-    const v = LiveFace.values(now);
-    if (!v) return setTimeout(fill, 100);
-    const [enter, leave] = v.times.split(' | ');
-    document.getElementById('parasha').textContent = v.parasha;
-    document.getElementById('in').textContent = enter || '';
-    document.getElementById('out').textContent = leave || '';
-    if (!v.times) document.getElementById('times').hidden = document.getElementById('city').hidden = true;
-  };
-  fill();
 }
 </script>
 </body>
