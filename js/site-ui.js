@@ -240,9 +240,9 @@
     if (q) setTimeout(() => q.focus({ preventScroll: false }), 250);
   }
 
-  /* 8. מדידת לחיצות על "להורדה" ב-GoatCounter (בלי עוגיות).
-     פועל רק אחרי שממלאים כאן את הקוד של החשבון, ורק באתר עצמו (לא בבדיקות מקומיות). */
-  const GOATCOUNTER = '';
+  /* 8. מדידת כניסות ולחיצות על "להורדה" ב-GoatCounter (בלי עוגיות).
+     לוח הנתונים: https://shabbatron.goatcounter.com . פועל רק באתר עצמו (לא בבדיקות מקומיות). */
+  const GOATCOUNTER = 'shabbatron';
   if (GOATCOUNTER && location.hostname === 'shabbatron.com') {
     const tag = document.createElement('script');
     tag.async = true;
