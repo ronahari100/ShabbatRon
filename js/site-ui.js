@@ -253,7 +253,7 @@
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[href^="https://apps.garmin.com/"]');
       if (!link || !window.goatcounter || !window.goatcounter.count) return;
-      const area = link.closest('header, footer, section, main');
+      const area = link.closest('header, footer, section, .hero, main');
       const place = link.classList.contains('header-dl') ? 'header'
         : area ? area.id || area.classList[0] || area.tagName.toLowerCase() : 'page';
       window.goatcounter.count({ path: `download-${place}`, title: 'Download click', event: true });
