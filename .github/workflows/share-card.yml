@@ -1,0 +1,46 @@
+name: Weekly share image
+
+on:
+  schedule:
+    # 00:05 בישראל: 21:05 UTC בשעון קיץ, 22:05 UTC בשעון חורף
+    - cron: '5 21 * * *'
+    - cron: '5 22 * * *'
+  workflow_dispatch:
+    inputs:
+      test_only:
+        description: 'Render and attach the image, without publishing'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: share-card
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --quiet pillow
+      - run: python3 scripts/share_card.py ${{ inputs.test_only && '--force' || '' }}
+      - if: ${{ inputs.test_only }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: share-image
+          path: images/og-week.jpg
+      - name: Publish if changed
+        if: ${{ !inputs.test_only }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add images/og-week.jpg index.html guide.html devices.html
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Weekly share image: parasha and Tel Aviv times'
+          git push
+          # push של Actions לא מפעיל לבד את GitHub Pages
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

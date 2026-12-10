@@ -4,7 +4,7 @@
     ['white','לבן חלק','Plain white',false],['date','נחושת עם תאריך','Copper with date',false],['brass','נחושת עם ספרות','Copper with numbers',false],['gray','אפור עם ספרות','Gray with numbers',false]]
     .map(([id, name, en, colored]) => ({id, name, en, colored}));
   const MINUTE = [['לבן','#FFFFFF','White'],['כתום','#FF8C1A','Orange'],['אדום','#FF3B30','Red'],['ירוק','#34C759','Green'],['טורקיז','#1ED6D6','Turquoise'],['צהוב','#FFD60A','Yellow'],['סגול','#B066FF','Purple']];
-  const state = {face:'line', color:3};
+  const state = {face:'line', color:2};  /* אדום */
   let beforeInstinct = null;
   const val = id => el(id).value;
 

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>ShabbatRon: תמונת שיתוף</title>
+<!-- הדף שממנו scripts/share_card.py מצלם את תמונת השיתוף השבועית (1200x630) -->
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Noto+Sans+Hebrew:wght@400;700&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@700&family=Suez+One&display=block" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;display:flex;align-items:center;gap:60px;padding:0 70px;color:#fff;font-family:Assistant,sans-serif;
+background:radial-gradient(circle at 22% 50%,#4a1220 0,#16060b 45%,#0b0306 100%)}
+.txt{flex:1}
+h1{font:400 76px/1.15 'Suez One',serif}
+h2{font:700 34px/1.35 Assistant;margin-top:4px;color:#f3e4e7}
+#week{margin-top:30px;border:2px solid #f0c25c;border-radius:24px;padding:18px 28px;background:rgba(22,7,12,.85)}
+#parasha{font:400 60px/1.25 'Suez One',serif;color:#f0c25c}
+#times{display:flex;gap:44px;font-size:30px;font-weight:700;color:#d9c3c8}
+#times b{display:block;font-size:48px;color:#fff;font-weight:800}
+small{display:block;font-size:26px;color:#d9c3c8;margin-top:22px}
+.w{flex:none;width:470px;height:470px;border-radius:50%;border:3px solid #f0c25c;background:#000;padding:8px;box-shadow:0 0 90px rgba(178,40,60,.6)}
+.w img{width:100%;height:100%;border-radius:50%;display:block;visibility:hidden}
+</style>
+</head>
+<body>
+<div class="txt">
+  <h1><bdi dir="ltr">ShabbatRon</bdi></h1>
+  <h2>שעון הגרמין נשאר על היד גם בשבת</h2>
+  <div id="week">
+    <div id="parasha"></div>
+    <div id="times"><div>כניסת שבת<b id="in" dir="ltr"></b></div><div>צאת שבת<b id="out" dir="ltr"></b></div></div>
+  </div>
+  <small><span id="city">הזמנים לפי תל אביב · </span><bdi dir="ltr">shabbatron.com</bdi></small>
+</div>
+<div class="w"><img id="face" alt=""></div>
+<script src="js/live-face.js"></script>
+<script>
+{
+  /* ?d=2026-12-13 קובע את התאריך. השעה על השעון קבועה, כי זו תמונה */
+  const q = new URLSearchParams(location.search).get('d');
+  const [y, m, d] = (q || new Date().toISOString().slice(0, 10)).split('-').map(Number);
+  const now = new Date(y, m - 1, d, 14, 50);
+  const face = document.getElementById('face');
+  LiveFace.clock = () => now;
+  face.onload = () => { if (face.src.startsWith('data:')) face.style.visibility = 'visible'; };
+  LiveFace.set(face, 'images/faces/amoled-line-2.webp');
+  const fill = () => {
+    const v = LiveFace.values(now);
+    if (!v) return setTimeout(fill, 100);
+    const [enter, leave] = v.times.split(' | ');
+    document.getElementById('parasha').textContent = v.parasha;
+    document.getElementById('in').textContent = enter || '';
+    document.getElementById('out').textContent = leave || '';
+    if (!v.times) document.getElementById('times').hidden = document.getElementById('city').hidden = true;
+  };
+  fill();
+}
+</script>
+</body>
+</html>
