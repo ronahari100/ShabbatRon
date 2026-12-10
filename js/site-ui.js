@@ -239,4 +239,24 @@
     const q = document.getElementById('dev-q');
     if (q) setTimeout(() => q.focus({ preventScroll: false }), 250);
   }
+
+  /* 8. מדידת לחיצות על "להורדה" ב-GoatCounter (בלי עוגיות).
+     פועל רק אחרי שממלאים כאן את הקוד של החשבון, ורק באתר עצמו (לא בבדיקות מקומיות). */
+  const GOATCOUNTER = '';
+  if (GOATCOUNTER && location.hostname === 'shabbatron.com') {
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://gc.zgo.at/count.js';
+    tag.dataset.goatcounter = `https://${GOATCOUNTER}.goatcounter.com/count`;
+    document.head.append(tag);
+    /* מאיזה כפתור לחצו: download-hero, download-header, download-price וכו' */
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href^="https://apps.garmin.com/"]');
+      if (!link || !window.goatcounter || !window.goatcounter.count) return;
+      const area = link.closest('header, footer, section, main');
+      const place = link.classList.contains('header-dl') ? 'header'
+        : area ? area.id || area.classList[0] || area.tagName.toLowerCase() : 'page';
+      window.goatcounter.count({ path: `download-${place}`, title: 'Download click', event: true });
+    }, true);
+  }
 })();

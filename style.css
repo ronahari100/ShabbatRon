@@ -344,7 +344,8 @@ html[dir=ltr] .hero {
 /* 3-Metric Stat Strip (with clickable +120 Garmin models -> devices search!) */
 .hero-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
   max-width: 500px;
   margin-top: 24px;
   padding: 6px;
@@ -384,13 +385,17 @@ html[dir=ltr] .hero {
 }
 
 .stat-item strong {
+  white-space: nowrap;
   font-size: 1.08rem;
   font-weight: 800;
   color: var(--gold);
   line-height: 1.2;
 }
 
+.stat-gold span { color: var(--gold); font-weight: 700; }
+
 .stat-item span {
+  white-space: nowrap;
   font-size: 0.82rem;
   color: var(--text-muted);
   line-height: 1.25;
@@ -2041,8 +2046,10 @@ html[dir=ltr] .path[dir=rtl] { justify-content: flex-end; }
     margin-top: 16px;
   }
 
-  .stat-item strong { font-size: 0.96rem; }
-  .stat-item span { font-size: 0.74rem; }
+  .hero-stats { padding-inline: 2px; }
+  .stat-item { padding-inline: clamp(3px, 1.2vw, 8px); }
+  .stat-item strong { font-size: clamp(0.74rem, 3.7vw, 0.98rem); }
+  .stat-item span { font-size: clamp(0.56rem, 2.8vw, 0.76rem); }
 
   .hero .actions {
     display: grid;
