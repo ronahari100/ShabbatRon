@@ -14,7 +14,8 @@ window.LiveFace = (() => {
 
   const loadImg = f => images[f] || (images[f] = new Promise((done, fail) => {
     const i = new Image();
-    i.onload = () => done(i); i.onerror = fail;
+    i.onload = () => done(i);
+    i.onerror = () => { delete images[f]; fail(new Error(f)); };  /* הלחיצה הבאה תנסה שוב */
     i.src = url(f);
   }));
   const ready = Promise.all([
@@ -100,6 +101,11 @@ window.LiveFace = (() => {
     draw(node);
   };
   api.refresh = () => nodes.forEach(draw);
+  /* מוריד מראש את התמונות, כדי שהחלפת צבע תהיה מיידית */
+  api.preload = names => ready.then(() => names.forEach(n => {
+    const f = data.faces[n];
+    if (f) [f.bg, ...f.ops.filter(o => o.k === 'd').map(o => data.sprites[o.s].img)].forEach(x => loadImg(x).catch(() => {}));
+  })).catch(() => {});
   api.values = now => week && values(now);
 
   ready.then(() => {

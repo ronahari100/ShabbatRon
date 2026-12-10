@@ -3,6 +3,10 @@
   const input = el('dev-q'), grid = el('dev-grid'), none = el('dev-none'), status = el('dev-status');
   /* בלי סימנים מעל האותיות, רווחים ומקפים: "fenix8" מוצא את "fēnix 8" */
   const norm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  /* שמות סדרות שמקלידים בעברית */
+  const HEB = [[/פ[ני]+קס/g,'fenix'],[/אפיקס/g,'epix'],[/פורר?א?נר/g,'forerunner'],[/אינסטינ?ק?ט/g,'instinct'],[/ו+י*ו+א?קטיב/g,'vivoactive'],[/ו+א?נו/g,'venu'],
+    [/אנדורו/g,'enduro'],[/מא?רק/g,'marq'],[/טקטיקס/g,'tactix'],[/קוו?א?טיקס/g,'quatix'],[/אפרוא?[ץצ]['׳]?/g,'approach'],[/דיסנט/g,'descent']];
+  const query = raw => norm(HEB.reduce((s, [he, en]) => s.replace(he, en), raw));
   const cards = [...grid.querySelectorAll('.dev-card')].map(card => ({
     card,
     rows: [...card.querySelectorAll('ul')].map(ul => ({ul, items: [...ul.children].map(li => ({li, key: norm(li.textContent)}))})),
@@ -13,13 +17,15 @@
   reset();
 
   function filter(){
-    const q = norm(input.value);
+    const q = query(input.value);
+    /* נכתב משהו בעברית שאינו שם של סדרה: לא להציג את כל הרשימה */
+    const unknown = !q && /[\u0590-\u05ff]/.test(input.value);
     let shown = 0;
     cards.forEach(c => {
       let inCard = 0;
       c.rows.forEach(r => {
         let inRow = 0;
-        r.items.forEach(i => { const ok = !q || i.key.includes(q); i.li.hidden = !ok; inRow += ok; });
+        r.items.forEach(i => { const ok = !unknown && (!q || i.key.includes(q)); i.li.hidden = !ok; inRow += ok; });
         r.ul.hidden = !inRow;
         inCard += inRow;
       });

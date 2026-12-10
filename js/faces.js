@@ -37,7 +37,17 @@
   /* ב-Instinct מוצגות רק התצוגה הקלאסית והאנלוגית הלבנה */
   const onInstinct = f => f.id === 'classic' || f.id === 'white';
 
+  /* אחרי שהדף נטען: כל צבעי הדקות של סוג השעון שנבחר */
+  let loaded = document.readyState === 'complete';
+  function preload(){
+    const screen = val('o-screen');
+    if (!loaded || !window.LiveFace || screen === 'instinct') return;
+    LiveFace.preload(FACES.filter(f => f.colored).flatMap(f => MINUTE.map((_, i) => `${screen}-${f.id}-${i}`)));
+  }
+  window.addEventListener('load', () => { loaded = true; preload(); });
+
   function draw(){
+    preload();
     thumbs.forEach(({f, b}) => b.lastChild.textContent = L(f.name, f.en));
     swatches.forEach((b, i) => b.setAttribute('aria-label', L('דקות בצבע ' + MINUTE[i][0], MINUTE[i][2] + ' minutes')));
     show(document.querySelector('[data-shot="heart"]'), `images/faces/amoled-heart-${page}.webp`);
