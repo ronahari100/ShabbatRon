@@ -226,10 +226,10 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText('https://shabbatron.com/');
         }
-        showToast(isEn ? 'Link copied: shabbatron.com' : 'הקישור הועתק: shabbatron.com');
+        showToast(isEn ? 'Link copied: ShabbatRon.com' : 'הקישור הועתק: ShabbatRon.com');
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-        showToast(isEn ? 'Share link: shabbatron.com' : 'קישור לשיתוף: shabbatron.com');
+        showToast(isEn ? 'Share link: ShabbatRon.com' : 'קישור לשיתוף: ShabbatRon.com');
       }
     });
   });
