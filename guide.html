@@ -4,13 +4,20 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0306">
 <title>ShabbatRon: מדריך הכנת השעון</title>
 <meta name="description" content="מדריך הכנת השעון: הגדרות שעון Garmin לפני השימוש ב־ShabbatRon, לפי סדרה וסוג מסך.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shabbatron.com/guide">
+<meta property="og:title" content="ShabbatRon — מדריך הכנת שעון הגרמין לשבת">
+<meta property="og:description" content="הגדרה חד־פעמית של 2 דקות לפי סדרת השעון וסוג המסך, כולל סימולטור תפריטים אינטראקטיבי.">
+<meta property="og:image" content="https://shabbatron.com/images/og-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/faces/amoled-stack-2.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Noto+Sans+Hebrew:wght@400;700&family=Roboto:wght@400;900&family=Roboto+Condensed:wght@700&family=Suez+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612081146">
+<link rel="stylesheet" href="style.css?v=202612101512">
 </head>
 <body data-en-title="ShabbatRon: watch setup guide">
 <a class="skip" href="#main" data-en="Skip to content">דילוג לתוכן</a>
@@ -18,6 +25,7 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="./"><img src="images/faces/amoled-stack-2.webp" alt=""><bdi dir="ltr">ShabbatRon</bdi></a>
+    <a class="header-dl" href="https://apps.garmin.com/apps/970642c4-9225-401b-9f5c-34b98b9ce49e" target="_blank" rel="noopener" data-en="Download">להורדה</a>
     <button type="button" class="lang-btn" lang="en">English</button>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu" data-en="Menu">תפריט</button>
     <nav id="menu" aria-label="ניווט ראשי" data-en-label="Main navigation">
@@ -33,11 +41,13 @@
 </header>
 
 <main id="main" tabindex="-1">
-<section class="guide" id="guide">
+<section class="sub-hero" id="guide">
   <div class="wrap">
-    <a class="back" href="./" data-en="Back to the main page">חזרה לדף הראשי</a>
-    <h1 data-en="Watch setup guide">מדריך הכנת השעון</h1>
-    <p class="lead" data-en="Choose your series and screen type to get the matching settings. Menu names may differ slightly between models and software versions.">בוחרים סדרה וסוג מסך, ומקבלים את ההגדרות שמתאימות. שמות התפריטים בשעון עשויים להשתנות מעט בין דגמים ובין גרסאות תוכנה.</p>
+    <div class="sub-header">
+      <a class="back" href="./" data-en="Back to the main page">חזרה לדף הראשי</a>
+      <h1 data-en="Watch setup guide">מדריך הכנת השעון</h1>
+      <p class="lead" data-en="Choose your series and screen type to get the matching settings. Menu names may differ slightly between models and software versions.">בוחרים סדרה וסוג מסך, ומקבלים את ההגדרות שמתאימות. שמות התפריטים בשעון עשויים להשתנות מעט בין דגמים ובין גרסאות תוכנה.</p>
+    </div>
 
     <p class="ask" id="ask-lang" data-en="What language are your watch menus in?">באיזו שפה התפריטים בשעון שלך?</p>
     <div class="picker" id="langs" role="group" aria-labelledby="ask-lang"></div>
@@ -53,12 +63,14 @@
     <noscript><p class="note" data-en="Enable JavaScript to see the instructions for your model.">כדי לראות את ההוראות לפי דגם צריך להפעיל JavaScript בדפדפן.</p></noscript>
   </div>
 </section>
+
 <section id="use" class="use-guide">
-  <div class="wrap">
+  <div class="wrap reveal">
     <h2 data-en="Start &amp; exit">הפעלה ויציאה</h2>
     <p class="lead" data-en="After installation, everything is done directly on the watch, with no need for a phone.">לאחר ההתקנה, הכול מתבצע ישירות מהשעון, ללא צורך בטלפון.</p>
     <div class="use">
       <div>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg></span>
         <h3 data-en="Before Shabbat">לפני כניסת השבת</h3>
         <ul>
           <li data-en="Charge the watch.">מטעינים את השעון.</li>
@@ -67,6 +79,7 @@
         </ul>
       </div>
       <div>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></span>
         <h3 data-en="Start">הפעלה</h3>
         <ul>
           <li data-en="Press START to open the activities.">לוחצים על כפתור START ונכנסים לפעילויות.</li>
@@ -76,6 +89,7 @@
         </ul>
       </div>
       <div>
+        <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
         <h3 data-en="After Shabbat">אחרי השבת</h3>
         <ul>
           <li data-en="Long press START to exit.">לחיצה ארוכה על START ליציאה.</li>
@@ -100,6 +114,7 @@
 <script src="js/menu-sim.js?v=202612081146"></script>
 <script src="js/common.js?v=202612081146"></script>
 <script src="js/guide.js?v=202612081146"></script>
+<script src="js/site-ui.js?v=202612101512"></script>
 <script>applyLang();</script>
 </body>
 </html>
